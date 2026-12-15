@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gyro Sports: your phone is the controller</title>
+  <meta name="description" content="Gyro Sports is a local party sports game for PC where every player's phone is a motion controller. Swing your phone to bowl. Up to 8 players, no console or gamepads." />
+  <meta name="theme-color" content="#050507" />
+  <meta property="og:title" content="Gyro Sports: your phone is the controller" />
+  <meta property="og:description" content="Wii Sports for the living-room PC. Swing your phone to bowl. Up to 8 players, nothing extra to buy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #f5f5f6;
+      --ground: #050507;
+      --a: #f2654f;        /* the game's brick red, lifted for a dark page */
+    }
+    * { box-sizing: border-box; margin: 0; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--ground); color: var(--ink); font-family: 'Archivo', sans-serif; line-height: 1.55; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    .display { font-family: 'Archivo Black', sans-serif; text-transform: uppercase; line-height: .92; letter-spacing: -0.01em; }
+
+    /* ── chrome ── */
+    .chrome-top {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 30px;
+      background: linear-gradient(180deg, rgba(5,5,7,.72), transparent);
+    }
+    .chrome-top .brand { font-family: 'Archivo Black'; font-size: 15px; letter-spacing: .22em; text-transform: uppercase; }
+    .chrome-top nav { display: flex; align-items: center; gap: 14px; }
+    .chrome-top a.cta {
+      font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      padding: 10px 20px; border: 1px solid rgba(245,245,246,.4); border-radius: 3px;
+      transition: background .25s, border-color .25s;
+    }
+    .chrome-top a.cta:hover { background: rgba(245,245,246,.12); border-color: var(--ink); }
+    .chrome-top a.cta.solid { background: var(--a); border-color: var(--a); color: #08080a; }
+    .chrome-top a.cta.solid:hover { filter: brightness(1.08); }
+
+    .timeline {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      padding: 14px 30px 16px;
+      display: flex; align-items: center; gap: 18px;
+      background: linear-gradient(0deg, rgba(5,5,7,.8), transparent);
+      font-variant-numeric: tabular-nums;
+    }
+    .tl-label { font-size: 12px; font-weight: 700; letter-spacing: .18em; color: rgba(245,245,246,.75); white-space: nowrap; text-transform: uppercase; }
+    .tl-track { flex: 1; height: 2px; background: rgba(245,245,246,.18); position: relative; }
+    .tl-fill { position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .2s linear; }
+
+    /* ── frames ── */
+    .frame {
+      position: relative; min-height: 100svh;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+      padding: 110px 30px 92px;
+    }
+    .frame-bg { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #0d0d10; }
+    .frame-bg > img, .frame-bg > video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.12);
+    }
+    .frame-bg > video { z-index: 1; }
+    .frame.on .frame-bg > img, .frame.on .frame-bg > video { animation: burns 16s cubic-bezier(.2,.4,.4,1) forwards; }
+    @keyframes burns { from { transform: scale(1.12) } to { transform: scale(1.0) } }
+    .frame-bg::after {
+      content: ''; position: absolute; inset: 0; z-index: 2;
+      background:
+        linear-gradient(180deg, rgba(5,5,7,.55) 0%, rgba(5,5,7,.1) 30%, rgba(5,5,7,.15) 55%, rgba(5,5,7,.9) 100%),
+        linear-gradient(100deg, rgba(5,5,7,.84) 0%, rgba(5,5,7,.3) 45%, transparent 70%);
+    }
+    #hero .frame-bg::after {
+      background:
+        linear-gradient(180deg, rgba(5,5,7,.5) 0%, transparent 25%, transparent 50%, rgba(5,5,7,.92) 100%),
+        linear-gradient(100deg, rgba(5,5,7,.7) 0%, rgba(5,5,7,.15) 45%, transparent 65%);
+    }
+
+    .credit { position: relative; z-index: 3; max-width: 1500px; width: 100%; margin: 0 auto; }
+    .kick {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 12.5px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
+      color: var(--a); margin-bottom: 16px;
+    }
+    .kick::before { content: ''; width: 30px; height: 1.5px; background: var(--a); }
+    .frame h1 { font-size: clamp(3.4rem, 11vw, 9.5rem); margin-bottom: 22px; text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+    .frame h2 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); max-width: 15ch; margin-bottom: 20px; text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+    .logline { font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 500; max-width: 56ch; color: #e4e4e7; margin-bottom: 24px; text-shadow: 0 2px 14px rgba(0,0,0,.7); }
+    .logline strong { color: #fff; }
+
+    .credit-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: rgba(245,245,246,.16); border: 1px solid rgba(245,245,246,.16); max-width: 940px; margin-bottom: 24px; }
+    .credit-cell { background: rgba(5,5,7,.68); padding: 16px 18px; backdrop-filter: blur(2px); }
+    .credit-cell b { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--a); margin-bottom: 6px; }
+    .credit-cell b i { font-style: normal; color: rgba(245,245,246,.45); margin-right: 8px; }
+    .credit-cell span { font-size: 14px; color: #d4d4d8; line-height: 1.5; display: block; }
+
+    .frame-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+    .role-tag { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(245,245,246,.8); }
+    .role-tag em { font-style: normal; color: var(--a); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font: 800 13px/1 'Archivo', sans-serif; letter-spacing: .08em; text-transform: uppercase;
+      padding: 15px 26px; border-radius: 3px; border: none; cursor: pointer;
+      background: var(--a); color: #08080a;
+      box-shadow: 0 10px 26px -10px rgba(0,0,0,.65);
+      transition: transform .2s, filter .2s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn.line { background: transparent; color: var(--ink); border: 1px solid rgba(245,245,246,.4); box-shadow: none; }
+    .btn.line:hover { border-color: var(--a); color: var(--a); filter: none; }
+    .btn svg { width: 17px; height: 17px; }
+
+    /* stagger */
+    .rv { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s cubic-bezier(.16,1,.3,1); }
+    .on .rv { opacity: 1; transform: none; }
+    .on .rv:nth-child(1) { transition-delay: .08s } .on .rv:nth-child(2) { transition-delay: .18s }
+    .on .rv:nth-child(3) { transition-delay: .28s } .on .rv:nth-child(4) { transition-delay: .38s }
+    .on .rv:nth-child(5) { transition-delay: .48s }
+
+    /* hero side note */
+    #hero .who { position: absolute; top: 96px; right: 30px; z-index: 3; text-align: right; font-size: 13.5px; font-weight: 600; color: rgba(245,245,246,.85); line-height: 1.8; }
+    #hero .who b { color: #fff; }
+    #hero .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; margin-right: 7px; animation: pulse 2.4s infinite; }
+    @keyframes pulse { 50% { opacity: .35 } }
+
+    /* phones standing in the play frame */
+    .phones {
+      position: absolute; right: 5vw; bottom: 15vh; z-index: 3;
+      display: flex; gap: 22px; align-items: flex-end;
+      transform: translateY(30px); opacity: 0;
+      transition: transform .9s .3s cubic-bezier(.16,1,.3,1), opacity .8s .3s;
+    }
+    .on .phones { transform: none; opacity: 1; }
+    .phone { width: min(15vw, 210px); padding: 8px; background: #111114; border: 1px solid rgba(245,245,246,.18); border-radius: 26px; box-shadow: 0 34px 70px -18px rgba(0,0,0,.85); }
+    .phone img { display: block; width: 100%; border-radius: 19px; }
+    .phone:first-child { margin-bottom: 44px; }
+    #play .credit-grid { max-width: min(940px, 60vw); }
+    #play h2 { max-width: min(15ch, 62vw); }
+
+    /* trailer */
+    #trailer { align-items: center; justify-content: center; }
+    #trailer .credit { text-align: center; }
+    #trailer .player-wrap { position: relative; width: min(1100px, 100%); aspect-ratio: 16/9; margin: 0 auto; border: 1px solid rgba(245,245,246,.2); box-shadow: 0 34px 70px -18px rgba(0,0,0,.8); background: #000; }
+    #trailer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* flat sections */
+    .flat { position: relative; padding: 120px 30px; max-width: 1240px; margin: 0 auto; }
+    .flat h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 40px; }
+    .works-list { border-top: 1px solid rgba(245,245,246,.14); }
+    .work-row {
+      display: grid; grid-template-columns: minmax(160px, 300px) 1fr auto; gap: 20px; align-items: baseline;
+      padding: 26px 0; border-bottom: 1px solid rgba(245,245,246,.14);
+      transition: background .25s, transform .25s;
+    }
+    .work-row:hover { background: rgba(245,245,246,.04); transform: translateX(12px); }
+    .work-row h3 { font-family: 'Archivo Black'; font-size: 22px; text-transform: uppercase; letter-spacing: .02em; }
+    .work-row p { font-size: 15px; color: #a1a1aa; max-width: 64ch; }
+    .wtag { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #71717a; white-space: nowrap; }
+    .wtag.live { color: var(--a); }
+
+    /* gallery */
+    .shots { display: grid; grid-template-columns: 2fr 1fr; gap: 1px; background: rgba(245,245,246,.14); border: 1px solid rgba(245,245,246,.14); }
+    .shots button { all: unset; cursor: zoom-in; display: block; overflow: hidden; background: #0a0a0d; position: relative; }
+    .shots button:first-child { grid-row: span 2; }
+    .shots img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.16,1,.3,1), opacity .3s; opacity: .9; }
+    .shots button:hover img { transform: scale(1.04); opacity: 1; }
+    .shots figcaption { position: absolute; left: 14px; bottom: 12px; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(245,245,246,.85); text-shadow: 0 2px 10px #000; }
+
+    .lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(5,5,7,.94); display: none; align-items: center; justify-content: center; padding: 40px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 100%; box-shadow: 0 30px 80px rgba(0,0,0,.8); }
+
+    /* download */
+    #download { align-items: center; text-align: center; }
+    #download .frame-bg { background: radial-gradient(ellipse at 50% 85%, rgba(242,101,79,.18), transparent 60%), var(--ground); }
+    #download .frame-bg::after { display: none; }
+    #download .credit { display: grid; justify-items: center; }
+    #download h2 { max-width: none; }
+    .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(245,245,246,.16); border: 1px solid rgba(245,245,246,.16); width: min(940px, 100%); margin: 10px 0 22px; text-align: left; }
+    .dl { background: rgba(10,10,13,.9); padding: 28px; display: flex; flex-direction: column; }
+    .dl b.lbl { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--a); }
+    .dl h3 { font-family: 'Archivo Black'; font-size: 24px; text-transform: uppercase; margin: 6px 0 14px; }
+    .dl ol { padding-left: 18px; color: #a1a1aa; font-size: 14.5px; display: grid; gap: 6px; margin-bottom: 24px; }
+    .dl ol b { color: #e4e4e7; }
+    .dl .btn { align-self: flex-start; margin-top: auto; }
+    .needs { font-size: 13.5px; color: #a1a1aa; max-width: 70ch; }
+    details { margin-top: 18px; font-size: 14px; color: #a1a1aa; max-width: 70ch; text-align: left; }
+    summary { cursor: pointer; font-weight: 700; color: #e4e4e7; text-align: center; letter-spacing: .04em; }
+    details ul { margin-top: 12px; padding-left: 18px; display: grid; gap: 8px; }
+    details b { color: #e4e4e7; }
+
+    footer { padding: 40px 30px 80px; border-top: 1px solid rgba(245,245,246,.1); }
+    footer .row { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #71717a; }
+    footer a:hover { color: var(--ink); }
+    footer .links { display: flex; gap: 22px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 12px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .rv, .phones { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .frame.on .frame-bg > img, .frame.on .frame-bg > video { animation: none; transform: scale(1.02); }
+      #hero .dot { animation: none; }
+    }
+    @media (max-width: 1100px) { .phones { display: none; } }
+    @media (max-width: 900px) {
+      .frame { padding: 96px 20px 96px; flex-direction: column; align-items: stretch; justify-content: flex-end; }
+      .credit-grid, .dl-grid, #play .credit-grid { grid-template-columns: 1fr; max-width: none; }
+      #hero .who { position: relative; top: auto; right: auto; text-align: left; margin-bottom: 18px; }
+      .work-row { grid-template-columns: 1fr; gap: 6px; }
+      .shots { grid-template-columns: 1fr; }
+      .shots button:first-child { grid-row: auto; }
+      .chrome-top { padding: 14px 20px; }
+      .chrome-top a.cta.hide-sm { display: none; }
+      .timeline { padding: 12px 20px 14px; }
+      .flat { padding: 90px 20px; }
+    }
+    @media (max-width: 600px) {
+      .frame h2 { font-size: clamp(1.9rem, 10vw, 2.6rem); }
+      .logline { font-size: 15px; }
+      .tl-label:first-child { display: none; }
+      .kick { font-size: 11px; letter-spacing: .16em; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="chrome-top">
+    <a class="brand" href="#hero">Gyro Sports</a>
+    <nav>
+      <a class="cta hide-sm" href="#play">How it plays</a>
+      <a class="cta solid" href="#download">Free demo</a>
+    </nav>
+  </header>
+
+  <div class="timeline" aria-hidden="true">
+    <span class="tl-label" id="tl-name">Title</span>
+    <div class="tl-track"><div class="tl-fill" id="tl-fill"></div></div>
+    <span class="tl-label" id="tl-count">01 / 04</span>
+  </div>
+
+  <main>
+
+    <!-- ═══ TITLE ═══
+         Background video: assets/hero.mp4 (the main-menu camera recording, no UI).
+         Until that file exists, the poster image shows instead. -->
+    <section class="frame" id="hero" data-name="Title">
+      <div class="frame-bg" data-video="assets/hero.mp4"><img src="assets/hero-poster.jpg" alt=""></div>
+      <div class="credit">
+        <div class="who rv">
+          <span class="dot"></span><b>Free demo available</b><br>
+          Windows PC + Android phones<br>
+          1&ndash;8 players &middot; same room
+        </div>
+        <div class="kick rv">Local multiplayer &middot; Party &middot; Sports</div>
+        <h1 class="display rv">Gyro<br>Sports</h1>
+        <p class="logline rv"><strong>Wii Sports for the living-room PC.</strong> Every player's phone is the motion controller. Swing it to bowl. No console, no gamepads, nothing extra to buy.</p>
+        <div class="frame-meta rv">
+          <a class="btn" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+            Download the demo
+          </a>
+          <a class="btn line" href="#play">How it plays</a>
+          <span class="role-tag">Scroll <em>▼</em></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ HOW IT PLAYS ═══ -->
+    <section class="frame" id="play" data-name="How it plays">
+      <div class="frame-bg"><img src="assets/bg-lanes.jpg" alt="" loading="lazy"></div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone"><img src="assets/phone-join.jpg" alt="" loading="lazy"></div>
+        <div class="phone"><img src="assets/phone-bowl.jpg" alt="" loading="lazy"></div>
+      </div>
+      <div class="credit">
+        <div class="kick rv">How it plays</div>
+        <h2 class="display rv">The PC is the screen. Phones are the controllers.</h2>
+        <div class="credit-grid rv">
+          <div class="credit-cell"><b><i>01</i>Start on the PC</b><span>Launch the game, plug into the TV if you like, pick a sport and open the lobby.</span></div>
+          <div class="credit-cell"><b><i>02</i>Join from your phone</b><span>The app finds the PC on your Wi-Fi by itself. Type a name, pick a ball, you're in. One phone can carry several players.</span></div>
+          <div class="credit-cell"><b><i>03</i>Hold, tilt, swing</b><span>Hold the button and tilt to aim, then swing your arm like a real bowler. Twist your wrist to hook it.</span></div>
+        </div>
+        <div class="frame-meta rv">
+          <span class="role-tag">No internet needed &middot; <em>local Wi-Fi only</em></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FEATURES ═══ -->
+    <section class="frame" id="feel" data-name="The feel">
+      <div class="frame-bg"><img src="assets/bg-pins.jpg" alt="" loading="lazy"></div>
+      <div class="credit">
+        <div class="kick rv">Built for the swing</div>
+        <h2 class="display rv">You play it with your whole arm</h2>
+        <p class="logline rv">Most phone-controller party games turn the phone into a touchscreen d-pad. Gyro Sports reads <strong>real motion</strong>.</p>
+        <div class="credit-grid rv">
+          <div class="credit-cell"><b>Real swing</b><span>Gyroscope and accelerometer read 100 times a second and built into a full swing. Swing harder, throw harder.</span></div>
+          <div class="credit-cell"><b>Hook &amp; spin</b><span>Twist your wrist on release and the ball curves down the lane into the pocket.</span></div>
+          <div class="credit-cell"><b>Feel the pins</b><span>The phone rumbles as the pins actually collide, one building rumble instead of a buzz after the roll.</span></div>
+          <div class="credit-cell"><b>Real scoring</b><span>Strikes, spares and the tenth frame scored like a real alley, with automated tests behind it.</span></div>
+          <div class="credit-cell"><b>Nobody left out</b><span>Up to eight players. No phone? Pass one round: a single phone can hold several players.</span></div>
+          <div class="credit-cell"><b>Drop back in</b><span>If someone's app closes mid-game it reconnects to the same player and turn. The match keeps going.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TRAILER ═══
+         Paste your YouTube video ID into data-youtube (the part after "v=").
+         While it is empty this frame stays hidden. -->
+    <section class="frame" id="trailer" data-name="Trailer" data-youtube="" hidden>
+      <div class="frame-bg"><img src="assets/bg-lanes.jpg" alt="" loading="lazy"></div>
+      <div class="credit">
+        <div class="kick rv">Trailer</div>
+        <div class="player-wrap rv"></div>
+      </div>
+    </section>
+
+    <!-- ═══ SPORTS ═══ -->
+    <section class="flat" id="sports">
+      <div class="kick rv">The line-up</div>
+      <h2 class="display rv">One lobby. More sports.</h2>
+      <div class="works-list rv">
+        <div class="work-row"><h3>Bowling</h3><p>Ten-pin bowling in a retro lounge. Pick from 15 balls, play a full ten frames, rematch.</p><span class="wtag live">Playable now</span></div>
+        <div class="work-row"><h3>Mini-golf</h3><p>Three holes with stroke scoring, on the same turn system as bowling.</p><span class="wtag">Early version</span></div>
+        <div class="work-row"><h3>Cricket</h3><p>Your phone becomes the bat. Comes once bowling and mini-golf are finished.</p><span class="wtag">Planned</span></div>
+      </div>
+    </section>
+
+    <!-- ═══ SCREENSHOTS ═══ -->
+    <section class="flat" id="shots">
+      <div class="kick rv">Screenshots</div>
+      <h2 class="display rv">The Orbit Lounge</h2>
+      <div class="shots rv">
+        <button data-full="assets/shot-lane.jpg"><img src="assets/shot-lane.jpg" alt="Bowling lane in the Orbit Lounge with the aim line" loading="lazy"><figcaption>Lane view</figcaption></button>
+        <button data-full="assets/shot-menu.jpg"><img src="assets/shot-menu.jpg" alt="Gyro Sports main menu" loading="lazy"><figcaption>Main menu</figcaption></button>
+        <button data-full="assets/shot-scores.jpg"><img src="assets/shot-scores.jpg" alt="Ten-frame scoreboard" loading="lazy"><figcaption>Scoreboard</figcaption></button>
+      </div>
+    </section>
+
+    <!-- ═══ DOWNLOAD ═══
+         Buttons fetch the newest GitHub Release of this repository.
+         Release files must be named exactly: GyroSports-Windows.zip and GyroController.apk -->
+    <section class="frame" id="download" data-name="Download">
+      <div class="frame-bg"></div>
+      <div class="credit">
+        <div class="kick rv">Free demo</div>
+        <h2 class="display rv">Grab a phone. Play.</h2>
+        <p class="logline rv">You need the PC game on one computer and the controller app on each phone. Both free.</p>
+        <div class="dl-grid rv">
+          <div class="dl">
+            <b class="lbl">Windows 10 / 11 &middot; .zip</b>
+            <h3>PC game</h3>
+            <ol>
+              <li>Unzip the folder anywhere.</li>
+              <li>Run <b>GyroSports.exe</b>.</li>
+              <li>If Windows Firewall asks, allow it on <b>Private networks</b>.</li>
+            </ol>
+            <a class="btn" data-dl="GyroSports-Windows.zip" href="https://github.com/Ebad018/improved-octo-adventure/releases/latest">Download for Windows</a>
+          </div>
+          <div class="dl">
+            <b class="lbl">Android &middot; .apk</b>
+            <h3>Phone controller</h3>
+            <ol>
+              <li>Open this page on your phone and download the app.</li>
+              <li>Allow your browser to install unknown apps when asked.</li>
+              <li>Join the PC's Wi-Fi and tap <b>Connect automatically</b>.</li>
+            </ol>
+            <a class="btn" data-dl="GyroController.apk" href="https://github.com/Ebad018/improved-octo-adventure/releases/latest">Download for Android</a>
+          </div>
+        </div>
+        <p class="needs rv">The PC and every phone on the same Wi-Fi &middot; Android phones with a gyroscope &middot; room to swing an arm (keep hold of the phone)</p>
+        <details class="rv">
+          <summary>Phone can't find the PC?</summary>
+          <ul>
+            <li>Set this Wi-Fi network to <b>Private</b> in Windows. Windows blocks local games on Public networks.</li>
+            <li>Guest and office networks often stop devices talking to each other. Try a home network or a phone hotspot.</li>
+            <li>Still nothing? Press <b>Show IP</b> in the PC lobby and type that address into the phone app.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="row">
+      <span>&copy; <span id="y">2026</span> Ibad Ullah &middot; Gyro Sports is in development</span>
+      <span class="links">
+        <a href="https://ebad018.github.io/games.html">Portfolio</a>
+        <a href="https://github.com/Ebad018" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lb" role="dialog" aria-label="Screenshot"><img alt=""></div>
+
+  <script>
+    const REPO = 'Ebad018/improved-octo-adventure';
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // download buttons → newest release files
+    document.querySelectorAll('[data-dl]').forEach(a => {
+      a.href = `https://github.com/${REPO}/releases/latest/download/${a.dataset.dl}`;
+    });
+
+    // trailer frame appears once a YouTube id is set
+    const trailer = document.getElementById('trailer');
+    const yt = trailer.dataset.youtube.trim();
+    if (yt) {
+      trailer.querySelector('.player-wrap').innerHTML =
+        `<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="Gyro Sports trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      trailer.hidden = false;
+    }
+
+    // reveal + timeline
+    const frames = [...document.querySelectorAll('.frame, .flat')];
+    const named = [...document.querySelectorAll('.frame[data-name]')].filter(f => !f.hidden);
+    const tlFill = document.getElementById('tl-fill');
+    const tlName = document.getElementById('tl-name');
+    const tlCount = document.getElementById('tl-count');
+    const pad = n => String(n).padStart(2, '0');
+    tlCount.textContent = '01 / ' + pad(named.length);
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('on');
+        const i = named.indexOf(e.target);
+        if (i > -1) { tlName.textContent = e.target.dataset.name; tlCount.textContent = pad(i + 1) + ' / ' + pad(named.length); }
+      });
+    }, { threshold: 0.35 });
+    frames.forEach(f => obs.observe(f));
+
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        tlFill.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+        ticking = false;
+      });
+    }, { passive: true });
+
+    // hero video: fades in over the poster once it plays; if the file is missing the poster stays
+    (() => {
+      const hero = document.getElementById('hero');
+      const host = hero.querySelector('.frame-bg[data-video]');
+      const v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+      v.style.opacity = '0'; v.style.transition = 'opacity 1.2s ease';
+      v.addEventListener('playing', () => { v.style.opacity = '1'; }, { once: true });
+      v.addEventListener('error', () => v.remove());
+      v.src = host.dataset.video;
+      host.appendChild(v);
+      v.play().catch(() => {});
+      new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.1 }).observe(hero);
+    })();
+
+    // lightbox
+    const lb = document.getElementById('lb');
+    document.querySelectorAll('.shots button').forEach(b => b.addEventListener('click', () => {
+      lb.querySelector('img').src = b.dataset.full; lb.classList.add('open');
+    }));
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    // on an Android phone, show the Android download first
+    if (/Android/i.test(navigator.userAgent)) {
+      const g = document.querySelector('.dl-grid'); g.prepend(g.lastElementChild);
+    }
+  </script>
+</body>
+</html>
