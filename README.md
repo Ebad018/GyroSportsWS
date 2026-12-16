@@ -5,9 +5,9 @@ One-page site for Gyro Sports, served with GitHub Pages.
 ## Files
 - `index.html`: the whole page (styles and script inside)
 - `assets/hero.mp4`: hero background video, the main-menu camera recording with no UI (add this yourself)
-- `assets/hero-poster.jpg`: shown while the video loads, or if it is missing
+- `assets/hero-start.jpg`: first frame of the video, shown while it loads
 - `assets/shot-*.jpg`, `assets/phone-*.jpg`: screenshots
-- `assets/og-image.jpg`: preview image when the link is shared
+- `assets/share.jpg`: preview image when the link is shared
 
 ## Updating
 - **Hero video:** stored as `assets/hero.mp4.part0` to `part3` because GitHub's web uploader only takes small files; the page joins them. To replace it, either split a new video the same way, or push a single `assets/hero.mp4` with git and delete the four parts (the page falls back to it).
