@@ -252,6 +252,10 @@
     #download.mframe { text-align: left; align-items: stretch; }
     .slab .mtitle { font-size: clamp(1.9rem, 2.9vw, 2.9rem); }
     .mlead { color: #e6d6c2; font-size: 1.1rem; margin-bottom: 10px; }
+    .mnotes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+    .mnote-box { border-left: 3px solid var(--gold); background: rgba(58,22,33,.6); padding: 16px 20px; }
+    .mnote-box b { display: block; font: 700 11.5px/1 'Archivo', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .mnote-box span { color: #e0cfba; font-size: 14.5px; line-height: 1.5; }
     .mnote { color: rgba(243,231,212,.6); font-size: .92rem; font-style: italic; margin-bottom: 26px; }
     .mframe .dl-grid { background: transparent; border: 0; gap: 14px; width: 100%; margin: 0 0 18px; }
     .mframe .dl { background: var(--maroon-2); clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); padding: 30px 40px; }
@@ -276,6 +280,7 @@
       .mframe .dl { padding: 26px 28px; }
       .slab { padding: 96px 20px 96px; }
       .frame.mframe { padding: 0; }
+      .mnotes { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -442,7 +447,7 @@
               <li>Run <b>GyroSports.exe</b>.</li>
               <li>If Windows Firewall asks, allow it on <b>Private networks</b>.</li>
             </ol>
-            <a class="mbtn" data-dl="GyroSports-Windows.zip" href="https://github.com/Ebad018/improved-octo-adventure/releases/latest">Download for Windows</a>
+            <a class="mbtn" data-dl="GyroSports-Windows.zip" href="https://github.com/Ebad018/GyroSportsWS/releases/latest">Download for Windows</a>
           </div>
           <div class="dl">
             <b class="lbl">Android &middot; .apk</b>
@@ -452,7 +457,7 @@
               <li>Allow your browser to install unknown apps when asked.</li>
               <li>Join the PC's Wi-Fi and tap <b>Connect automatically</b>.</li>
             </ol>
-            <a class="mbtn" data-dl="GyroController.apk" href="https://github.com/Ebad018/improved-octo-adventure/releases/latest">Download for Android</a>
+            <a class="mbtn" data-dl="GyroController.apk" href="https://github.com/Ebad018/GyroSportsWS/releases/latest">Download for Android</a>
           </div>
         </div>
         <details class="rv">
@@ -463,6 +468,10 @@
             <li>Still nothing? Press <b>Show IP</b> in the PC lobby and type that address into the phone app.</li>
           </ul>
         </details>
+        <div class="mnotes rv">
+          <div class="mnote-box"><b>Early build</b><span>Please be patient with the game. It's super early in development, so expect bugs, incomplete features and crashes.</span></div>
+          <div class="mnote-box"><b>Android only for now</b><span>At the moment only an Android app is available. iPhone isn't supported yet, but it's planned.</span></div>
+        </div>
       </div>
     </section>
 
@@ -481,7 +490,7 @@
   <div class="lightbox" id="lb" role="dialog" aria-label="Screenshot"><img alt=""></div>
 
   <script>
-    const REPO = 'Ebad018/improved-octo-adventure';
+    const REPO = 'Ebad018/GyroSportsWS';
     document.getElementById('y').textContent = new Date().getFullYear();
 
     // download buttons → newest release files
