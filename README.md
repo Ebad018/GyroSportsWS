@@ -6,7 +6,8 @@ One-page site for Gyro Sports, served with GitHub Pages.
 - `index.html`: the whole page (styles and script inside)
 - `assets/hero.mp4`: hero background video, the main-menu camera recording with no UI (add this yourself)
 - `assets/hero-start.jpg`: first frame of the video, shown while it loads
-- `assets/shot-*.jpg`, `assets/phone-*.jpg`: screenshots
+- `assets/bg-idea.jpg`, `assets/bg-roadmap.jpg`: frames from the video behind the lower panels
+- `assets/phone-*.jpg`: phone app screenshots
 - `assets/share.jpg`: preview image when the link is shared
 
 ## Updating

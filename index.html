@@ -209,6 +209,74 @@
     footer a:hover { color: var(--ink); }
     footer .links { display: flex; gap: 22px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 12px; }
 
+    /* ── maroon panels, matching the in-game menu ── */
+    .mframe { --maroon: #24101a; --maroon-2: #3a1621; --maroon-3: #4d1c29; --cream: #f3e7d4; --gold: #d8a94f; --red: #b8392d;
+      background: #160a0f; align-items: stretch; padding: 0; }
+    .mframe .frame-bg::after { background: linear-gradient(180deg, rgba(10,4,7,.45) 0%, transparent 22%, transparent 75%, rgba(10,4,7,.6) 100%); }
+    .mkick { font: 700 12.5px/1 'Archivo', sans-serif; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+    .mtitle { font: 800 clamp(2.2rem, 4.2vw, 3.9rem)/1.02 'Archivo', sans-serif; text-transform: uppercase; color: var(--cream); letter-spacing: .005em; }
+    .gold-rule { width: 110px; height: 4px; background: var(--gold); margin: 26px 0 28px; }
+
+    /* the idea: a maroon slab like the menu panel */
+    .slab { position: relative; z-index: 3; width: min(700px, 47vw); background: rgba(36,16,26,.95); display: flex; align-items: center; padding: 120px 56px 100px 30px; box-shadow: 30px 0 60px -30px rgba(0,0,0,.7); }
+    .slab-in { max-width: 560px; margin-left: max(0px, calc((100vw - 1500px) / 2)); }
+    .slab p { color: #e6d6c2; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.65; margin-bottom: 16px; max-width: 48ch; }
+    .msteps { display: grid; gap: 10px; margin: 30px 0 30px; }
+    .mstep { display: flex; gap: 18px; align-items: baseline; padding: 15px 34px 15px 30px; background: var(--maroon-2); clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); max-width: 440px; }
+    .mstep b { font: 800 13px/1 'Archivo', sans-serif; letter-spacing: .14em; color: var(--gold); }
+    .mstep span { font: 700 14.5px/1.3 'Archivo', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--cream); }
+    .sig { font: 700 12px/1 'Archivo', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: rgba(243,231,212,.6); }
+    #idea .phones { bottom: auto; top: 50%; transform: translateY(-40%); right: 6vw; }
+    #idea.on .phones { transform: translateY(-50%); }
+
+    /* roadmap + download: centred maroon sheet over the lounge */
+    #roadmap .frame-bg::after, #trailer .frame-bg::after { background: rgba(22,9,14,.86); }
+    #download .frame-bg { background: radial-gradient(ellipse at 50% 100%, rgba(184,57,45,.22), transparent 60%), #1a0b11; }
+    #download .frame-bg::after { display: none; }
+    .road { position: relative; z-index: 3; width: min(1100px, 100%); margin: auto; padding: 120px 30px 100px; }
+    .stage-key { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 340px; margin-left: auto; margin-bottom: 10px; padding-right: 34px; box-sizing: content-box; }
+    .stage-key span { font: 700 10.5px/1 'Archivo', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(243,231,212,.5); text-align: center; }
+    .road-list { display: grid; gap: 12px; }
+    .road-row { display: grid; grid-template-columns: 210px 1fr 340px; gap: 28px; align-items: center; padding: 22px 34px; background: var(--maroon-2); clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
+    .road-row.now { background: var(--maroon-3); }
+    .road-row h3 { font: 800 22px/1.1 'Archivo', sans-serif; text-transform: uppercase; color: var(--cream); letter-spacing: .02em; }
+    .road-row p { color: #e0cfba; font-size: 15.5px; line-height: 1.5; }
+    .track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .track i { height: 8px; background: rgba(243,231,212,.13); transform: skewX(-20deg); }
+    .road-row[style*="--n:1"] .track i:nth-child(-n+1),
+    .road-row[style*="--n:2"] .track i:nth-child(-n+2),
+    .road-row[style*="--n:3"] .track i:nth-child(-n+3) { background: var(--gold); }
+    .road-row.now .track i:nth-child(4) { background: repeating-linear-gradient(90deg, rgba(216,169,79,.55) 0 4px, transparent 4px 8px); }
+    .road-more { padding: 18px 34px; border: 1px dashed rgba(243,231,212,.25); color: rgba(243,231,212,.7); font: 700 13px/1.3 'Archivo', sans-serif; letter-spacing: .12em; text-transform: uppercase; text-align: center; }
+
+    #download.mframe { text-align: left; align-items: stretch; }
+    .slab .mtitle { font-size: clamp(1.9rem, 2.9vw, 2.9rem); }
+    .mlead { color: #e6d6c2; font-size: 1.1rem; margin-bottom: 26px; }
+    .mframe .dl-grid { background: transparent; border: 0; gap: 14px; width: 100%; margin: 0 0 18px; }
+    .mframe .dl { background: var(--maroon-2); clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); padding: 30px 40px; }
+    .mframe .dl b.lbl { color: var(--gold); }
+    .mframe .dl h3 { font: 800 24px/1.1 'Archivo', sans-serif; color: var(--cream); }
+    .mframe .dl ol { color: #d9c7b1; }
+    .mframe .dl ol b { color: var(--cream); }
+    .mbtn { align-self: flex-start; margin-top: auto; display: inline-block; font: 800 13px/1 'Archivo', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--red); padding: 16px 34px 16px 30px; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); transition: filter .2s, transform .2s; }
+    .mbtn:hover { filter: brightness(1.12); transform: translateX(4px); }
+    .mframe details { color: #d9c7b1; max-width: none; text-align: left; }
+    .mframe summary { color: var(--cream); text-align: left; }
+    .mframe details b { color: var(--cream); }
+
+    @media (max-width: 1100px) {
+      .slab { width: 100%; padding: 110px 30px 100px; background: rgba(36,16,26,.9); }
+      .slab-in { margin-left: 0; }
+    }
+    @media (max-width: 900px) {
+      .road { padding: 96px 20px 96px; }
+      .road-row { grid-template-columns: 1fr; gap: 10px; padding: 20px 26px; }
+      .stage-key { width: auto; margin-left: 0; padding: 0 26px; }
+      .mframe .dl { padding: 26px 28px; }
+      .slab { padding: 96px 20px 96px; }
+      .frame.mframe { padding: 0; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .rv, .phones { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -242,7 +310,7 @@
   <header class="chrome-top">
     <a class="brand" href="#hero">Gyro Sports</a>
     <nav>
-      <a class="cta hide-sm" href="#play">How it plays</a>
+      <a class="cta hide-sm" href="#idea">The idea</a>
       <button class="cta sound" id="sound" type="button" hidden aria-pressed="false" title="Music on / off">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><g class="w"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></g><g class="x"><path d="M16 9l6 6M22 9l-6 6"/></g></svg>
         <span>Sound off</span>
@@ -278,47 +346,32 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
             Download the demo
           </a>
-          <a class="btn line" href="#play">How it plays</a>
+          <a class="btn line" href="#idea">The idea</a>
           <span class="role-tag">Scroll <em>▼</em></span>
         </div>
       </div>
     </section>
 
-    <!-- ═══ HOW IT PLAYS ═══ -->
-    <section class="frame" id="play" data-name="How it plays">
-      <div class="frame-bg"><img src="assets/bg-lanes.jpg" alt="" loading="lazy"></div>
+    <!-- ═══ THE IDEA ═══ styled after the in-game menu: maroon slab on the left, the lounge on the right -->
+    <section class="frame mframe" id="idea" data-name="The idea">
+      <div class="frame-bg"><img src="assets/bg-idea.jpg" alt="" loading="lazy"></div>
       <div class="phones" aria-hidden="true">
         <div class="phone"><img src="assets/phone-join.jpg" alt="" loading="lazy"></div>
         <div class="phone"><img src="assets/phone-bowl.jpg" alt="" loading="lazy"></div>
       </div>
-      <div class="credit">
-        <div class="kick rv">How it plays</div>
-        <h2 class="display rv">The PC is the screen. Phones are the controllers.</h2>
-        <div class="credit-grid rv">
-          <div class="credit-cell"><b><i>01</i>Start on the PC</b><span>Launch the game, plug into the TV if you like, pick a sport and open the lobby.</span></div>
-          <div class="credit-cell"><b><i>02</i>Join from your phone</b><span>The app finds the PC on your Wi-Fi by itself. Type a name, pick a ball, you're in. One phone can carry several players.</span></div>
-          <div class="credit-cell"><b><i>03</i>Hold, tilt, swing</b><span>Hold the button and tilt to aim, then swing your arm like a real bowler. Twist your wrist to hook it.</span></div>
-        </div>
-        <div class="frame-meta rv">
-          <span class="role-tag">No internet needed &middot; <em>local Wi-Fi only</em></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ FEATURES ═══ -->
-    <section class="frame" id="feel" data-name="The feel">
-      <div class="frame-bg"><img src="assets/bg-pins.jpg" alt="" loading="lazy"></div>
-      <div class="credit">
-        <div class="kick rv">Built for the swing</div>
-        <h2 class="display rv">You play it with your whole arm</h2>
-        <p class="logline rv">Most phone-controller party games turn the phone into a touchscreen d-pad. Gyro Sports reads <strong>real motion</strong>.</p>
-        <div class="credit-grid rv">
-          <div class="credit-cell"><b>Real swing</b><span>Gyroscope and accelerometer read 100 times a second and built into a full swing. Swing harder, throw harder.</span></div>
-          <div class="credit-cell"><b>Hook &amp; spin</b><span>Twist your wrist on release and the ball curves down the lane into the pocket.</span></div>
-          <div class="credit-cell"><b>Feel the pins</b><span>The phone rumbles as the pins actually collide, one building rumble instead of a buzz after the roll.</span></div>
-          <div class="credit-cell"><b>Real scoring</b><span>Strikes, spares and the tenth frame scored like a real alley, with automated tests behind it.</span></div>
-          <div class="credit-cell"><b>Nobody left out</b><span>Up to eight players. No phone? Pass one round: a single phone can hold several players.</span></div>
-          <div class="credit-cell"><b>Drop back in</b><span>If someone's app closes mid-game it reconnects to the same player and turn. The match keeps going.</span></div>
+      <div class="slab">
+        <div class="slab-in">
+          <div class="mkick rv">The idea</div>
+          <h2 class="mtitle rv">The PC is the screen.<br>Phones are the controllers.</h2>
+          <div class="gold-rule rv"></div>
+          <p class="rv">Everyone already carries an expensive motion controller in their pocket. Gyro Sports puts it to work.</p>
+          <p class="rv">I grew up on the Wii, PlayStation Move and Kinect, and I wanted to bring that family party fun back to the lounge. So that's what I started building.</p>
+          <div class="msteps rv">
+            <div class="mstep"><b>01</b><span>Start the game on the PC</span></div>
+            <div class="mstep"><b>02</b><span>Everyone joins from their phone</span></div>
+            <div class="mstep"><b>03</b><span>Swing it like the real thing</span></div>
+          </div>
+          <div class="sig rv">Ibad Ullah &middot; developer</div>
         </div>
       </div>
     </section>
@@ -326,44 +379,58 @@
     <!-- ═══ TRAILER ═══
          Paste your YouTube video ID into data-youtube (the part after "v=").
          While it is empty this frame stays hidden. -->
-    <section class="frame" id="trailer" data-name="Trailer" data-youtube="" hidden>
-      <div class="frame-bg"><img src="assets/bg-lanes.jpg" alt="" loading="lazy"></div>
+    <section class="frame mframe" id="trailer" data-name="Trailer" data-youtube="" hidden>
+      <div class="frame-bg"><img src="assets/bg-roadmap.jpg" alt="" loading="lazy"></div>
       <div class="credit">
-        <div class="kick rv">Trailer</div>
+        <div class="mkick rv">Trailer</div>
         <div class="player-wrap rv"></div>
       </div>
     </section>
 
-    <!-- ═══ SPORTS ═══ -->
-    <section class="flat" id="sports">
-      <div class="kick rv">The line-up</div>
-      <h2 class="display rv">One lobby. More sports.</h2>
-      <div class="works-list rv">
-        <div class="work-row"><h3>Bowling</h3><p>Ten-pin bowling in a retro lounge. Pick from 15 balls, play a full ten frames, rematch.</p><span class="wtag live">Playable now</span></div>
-        <div class="work-row"><h3>Mini-golf</h3><p>Three holes with stroke scoring, on the same turn system as bowling.</p><span class="wtag">Early version</span></div>
-        <div class="work-row"><h3>Cricket</h3><p>Your phone becomes the bat. Comes once bowling and mini-golf are finished.</p><span class="wtag">Planned</span></div>
-      </div>
-    </section>
-
-    <!-- ═══ SCREENSHOTS ═══ -->
-    <section class="flat" id="shots">
-      <div class="kick rv">Screenshots</div>
-      <h2 class="display rv">The Orbit Lounge</h2>
-      <div class="shots rv">
-        <button data-full="assets/shot-lane.jpg"><img src="assets/shot-lane.jpg" alt="Bowling lane in the Orbit Lounge with the aim line" loading="lazy"><figcaption>Lane view</figcaption></button>
-        <button data-full="assets/shot-scores.jpg"><img src="assets/shot-scores.jpg" alt="Ten-frame scoreboard" loading="lazy"><figcaption>Scoreboard</figcaption></button>
+    <!-- ═══ ROADMAP ═══ -->
+    <section class="frame mframe" id="roadmap" data-name="Roadmap">
+      <div class="frame-bg"><img src="assets/bg-roadmap.jpg" alt="" loading="lazy"></div>
+      <div class="road">
+        <div class="mkick rv">Progress so far</div>
+        <h2 class="mtitle rv">Roadmap</h2>
+        <div class="gold-rule rv"></div>
+        <div class="stage-key rv" aria-hidden="true"><span>Idea</span><span>Prototype</span><span>Playable</span><span>Polished</span></div>
+        <div class="road-list rv">
+          <div class="road-row now" style="--n:3">
+            <h3>Bowling</h3>
+            <p>Done, with audio. The full gameplay loop is complete. It needs a little more polish.</p>
+            <div class="track" role="img" aria-label="Stage: playable, polishing"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="road-row" style="--n:2">
+            <h3>Mini-golf</h3>
+            <p>Prototype phase.</p>
+            <div class="track" role="img" aria-label="Stage: prototype"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="road-row" style="--n:1">
+            <h3>Cricket</h3>
+            <p>Idea phase.</p>
+            <div class="track" role="img" aria-label="Stage: idea"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="road-row" style="--n:1">
+            <h3>Table tennis</h3>
+            <p>Idea phase.</p>
+            <div class="track" role="img" aria-label="Stage: idea"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="road-more">+ More modes may be added later on.</div>
+        </div>
       </div>
     </section>
 
     <!-- ═══ DOWNLOAD ═══
          Buttons fetch the newest GitHub Release of this repository.
          Release files must be named exactly: GyroSports-Windows.zip and GyroController.apk -->
-    <section class="frame" id="download" data-name="Download">
+    <section class="frame mframe" id="download" data-name="Download">
       <div class="frame-bg"></div>
-      <div class="credit">
-        <div class="kick rv">Free demo</div>
-        <h2 class="display rv">Grab a phone. Play.</h2>
-        <p class="logline rv">You need the PC game on one computer and the controller app on each phone. Both free.</p>
+      <div class="road">
+        <div class="mkick rv">Free demo</div>
+        <h2 class="mtitle rv">Grab a phone. Play.</h2>
+        <div class="gold-rule rv"></div>
+        <p class="mlead rv">The PC game on one computer, the controller app on each phone. Both free.</p>
         <div class="dl-grid rv">
           <div class="dl">
             <b class="lbl">Windows 10 / 11 &middot; .zip</b>
@@ -373,7 +440,7 @@
               <li>Run <b>GyroSports.exe</b>.</li>
               <li>If Windows Firewall asks, allow it on <b>Private networks</b>.</li>
             </ol>
-            <a class="btn" data-dl="GyroSports-Windows.zip" href="https://github.com/Ebad018/improved-octo-adventure/releases/latest">Download for Windows</a>
+            <a class="mbtn" data-dl="GyroSports-Windows.zip" href="https://github.com/Ebad018/improved-octo-adventure/releases/latest">Download for Windows</a>
           </div>
           <div class="dl">
             <b class="lbl">Android &middot; .apk</b>
@@ -383,10 +450,9 @@
               <li>Allow your browser to install unknown apps when asked.</li>
               <li>Join the PC's Wi-Fi and tap <b>Connect automatically</b>.</li>
             </ol>
-            <a class="btn" data-dl="GyroController.apk" href="https://github.com/Ebad018/improved-octo-adventure/releases/latest">Download for Android</a>
+            <a class="mbtn" data-dl="GyroController.apk" href="https://github.com/Ebad018/improved-octo-adventure/releases/latest">Download for Android</a>
           </div>
         </div>
-        <p class="needs rv">The PC and every phone on the same Wi-Fi &middot; Android phones with a gyroscope &middot; room to swing an arm (keep hold of the phone)</p>
         <details class="rv">
           <summary>Phone can't find the PC?</summary>
           <ul>
