@@ -10,6 +10,6 @@ One-page site for Gyro Sports, served with GitHub Pages.
 - `assets/og-image.jpg`: preview image when the link is shared
 
 ## Updating
-- **Hero video:** replace `assets/hero.mp4`. Keep it muted, about 20 to 40 seconds, ending where it starts so the loop is seamless, and ideally under 15 MB.
+- **Hero video:** stored as `assets/hero.mp4.part0` to `part3` because GitHub's web uploader only takes small files; the page joins them. To replace it, either split a new video the same way, or push a single `assets/hero.mp4` with git and delete the four parts (the page falls back to it).
 - **Trailer:** in `index.html`, put the YouTube video ID in `data-youtube=""`. The trailer section stays hidden until then.
 - **Downloads:** the buttons fetch the newest release of this repo. Each release needs files named exactly `GyroSports-Windows.zip` and `GyroController.apk`.

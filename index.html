@@ -45,6 +45,14 @@
     .chrome-top a.cta:hover { background: rgba(245,245,246,.12); border-color: var(--ink); }
     .chrome-top a.cta.solid { background: var(--a); border-color: var(--a); color: #08080a; }
     .chrome-top a.cta.solid:hover { filter: brightness(1.08); }
+    .chrome-top .sound { font: 700 13px/1 'Archivo', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: rgba(5,5,7,.35); padding: 9px 16px; border: 1px solid rgba(245,245,246,.4); border-radius: 3px; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; transition: background .25s, border-color .25s, color .25s; }
+    .chrome-top .sound[hidden] { display: none; }
+    .chrome-top .sound:hover { background: rgba(245,245,246,.12); border-color: var(--ink); }
+    .chrome-top .sound svg { width: 18px; height: 18px; }
+    .chrome-top .sound .w { display: none; }
+    .chrome-top .sound.on { border-color: var(--a); color: var(--a); }
+    .chrome-top .sound.on .w { display: inline; }
+    .chrome-top .sound.on .x { display: none; }
 
     .timeline {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
@@ -126,7 +134,7 @@
     .on .rv:nth-child(5) { transition-delay: .48s }
 
     /* hero side note */
-    #hero .who { position: absolute; top: 96px; right: 30px; z-index: 3; text-align: right; font-size: 13.5px; font-weight: 600; color: rgba(245,245,246,.85); line-height: 1.8; }
+    #hero .who { position: absolute; top: 96px; right: 30px; z-index: 3; text-align: right; font-size: 13.5px; font-weight: 600; color: rgba(245,245,246,.92); line-height: 1.8; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 2px 16px rgba(0,0,0,.8); }
     #hero .who b { color: #fff; }
     #hero .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; margin-right: 7px; animation: pulse 2.4s infinite; }
     @keyframes pulse { 50% { opacity: .35 } }
@@ -218,6 +226,8 @@
       .shots button:first-child { grid-row: auto; }
       .chrome-top { padding: 14px 20px; }
       .chrome-top a.cta.hide-sm { display: none; }
+      .chrome-top .sound span { display: none; }
+      .chrome-top .sound { padding: 9px 11px; }
       .timeline { padding: 12px 20px 14px; }
       .flat { padding: 90px 20px; }
     }
@@ -235,6 +245,10 @@
     <a class="brand" href="#hero">Gyro Sports</a>
     <nav>
       <a class="cta hide-sm" href="#play">How it plays</a>
+      <button class="cta sound" id="sound" type="button" hidden aria-pressed="false" title="Music on / off">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><g class="w"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></g><g class="x"><path d="M16 9l6 6M22 9l-6 6"/></g></svg>
+        <span>Sound off</span>
+      </button>
       <a class="cta solid" href="#download">Free demo</a>
     </nav>
   </header>
@@ -449,19 +463,63 @@
       });
     }, { passive: true });
 
-    // hero video: fades in over the poster once it plays; if the file is missing the poster stays
+    // hero video: plays by itself and can't be paused or clicked; only the sound can be toggled.
+    // It's stored as four pieces (GitHub's web uploader only takes small files) and joined here.
     (() => {
       const hero = document.getElementById('hero');
       const host = hero.querySelector('.frame-bg[data-video]');
+      const btn = document.getElementById('sound');
       const v = document.createElement('video');
-      v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
-      v.style.opacity = '0'; v.style.transition = 'opacity 1.2s ease';
-      v.addEventListener('playing', () => { v.style.opacity = '1'; }, { once: true });
-      v.addEventListener('error', () => v.remove());
-      v.src = host.dataset.video;
+      v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
+      v.disablePictureInPicture = true;
+      v.setAttribute('disableremoteplayback', '');
+      v.setAttribute('aria-hidden', 'true');
+      v.tabIndex = -1;
+      v.style.cssText = 'opacity:0;transition:opacity 1.2s ease;pointer-events:none';
       host.appendChild(v);
-      v.play().catch(() => {});
-      new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.1 }).observe(hero);
+
+      let userMuted = false;
+      const render = () => {
+        btn.classList.toggle('on', !v.muted);
+        btn.setAttribute('aria-pressed', String(!v.muted));
+        btn.querySelector('span').textContent = v.muted ? 'Sound off' : 'Sound on';
+      };
+      const keepPlaying = () => { if (!document.hidden && v.paused) v.play().catch(() => {}); };
+      const unmute = () => {
+        v.muted = false; v.volume = 0.7;
+        v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }).finally(render);
+        render();
+      };
+
+      // undo anything that pauses it (media keys, OS controls)
+      v.addEventListener('pause', keepPlaying);
+      document.addEventListener('visibilitychange', keepPlaying);
+      v.addEventListener('playing', () => { v.style.opacity = '1'; btn.hidden = false; render(); }, { once: true });
+
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (v.muted) { userMuted = false; unmute(); } else { userMuted = true; v.muted = true; render(); }
+      });
+      // browsers only allow sound after the visitor's first click or key press, so turn it on then
+      const firstTouch = () => {
+        ['pointerdown', 'keydown', 'touchstart'].forEach(t => removeEventListener(t, firstTouch, true));
+        if (!userMuted && v.muted) unmute();
+      };
+      ['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, firstTouch, { capture: true, passive: true }));
+
+      const start = src => {
+        v.src = src;
+        // try with sound first; most browsers refuse until the visitor interacts, so fall back to muted
+        v.muted = false;
+        v.play().then(render).catch(() => { v.muted = true; v.play().catch(() => {}); render(); });
+      };
+      const parts = [0, 1, 2, 3].map(i => `assets/hero.mp4.part${i}`);
+      Promise.all(parts.map(u => fetch(u).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })))
+        .then(bufs => start(URL.createObjectURL(new Blob(bufs, { type: 'video/mp4' }))))
+        .catch(() => {
+          v.addEventListener('error', () => { v.remove(); }, { once: true });
+          start(host.dataset.video);     // a single assets/hero.mp4 also works
+        });
     })();
 
     // lightbox
