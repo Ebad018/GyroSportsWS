@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Gyro Sports: your phone is the controller</title>
-  <meta name="description" content="Gyro Sports is a local party sports game for PC where every player's phone is a motion controller. Swing your phone to bowl. Up to 8 players, no console or gamepads." />
-  <meta name="theme-color" content="#050507" />
-  <meta property="og:title" content="Gyro Sports: your phone is the controller" />
+  <title>Ebad018's GyroSports: your phone is the controller</title>
+  <meta name="description" content="Ebad018's GyroSports is a local party sports game for PC where every player's phone is a motion controller. Swing your phone to bowl. Up to 8 players, no console or gamepads." />
+  <meta name="theme-color" content="#1A0A12" />
+  <meta property="og:title" content="Ebad018's GyroSports: your phone is the controller" />
   <meta property="og:description" content="Every player's phone is the motion controller. Swing your phone to bowl. Up to 8 players, nothing extra to buy." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/share.jpg" />
@@ -14,599 +14,253 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --ink: #f5f5f6;
-      --ground: #050507;
-      --a: #f2654f;        /* the game's brick red, lifted for a dark page */
-    }
-    * { box-sizing: border-box; margin: 0; }
-    [hidden] { display: none !important; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--ground); color: var(--ink); font-family: 'Archivo', sans-serif; line-height: 1.55; overflow-x: hidden; }
-    a { color: inherit; text-decoration: none; }
-    .display { font-family: 'Archivo Black', sans-serif; text-transform: uppercase; line-height: .92; letter-spacing: -0.01em; }
+html{scroll-behavior:smooth}
+body{margin:0;background:#120710}
+a{color:#F4E9D8}a:hover{color:#fff}
+a:focus-visible,summary:focus-visible{outline:3px solid #F4E9D8;outline-offset:4px}
+.slab{clip-path:ellipse(100% 78% at 0% 50%)}
+.slabr{clip-path:ellipse(100% 78% at 100% 50%)}
+.item{transition:transform .2s}.item:hover{transform:translateX(18px)!important}
+.pill{transition:transform .15s}.pill:hover{transform:translateY(-3px)}.pill:active{transform:scale(.96)}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-90px)}}
+.ghost{animation:drift 11s ease-in-out infinite}
+@media (max-width:1120px){.hud{display:none!important}}
+@media (max-width:760px){
+.slab,.slabr{clip-path:none;width:auto!important;flex:1 0 auto;min-height:0!important;margin:0 -40px;padding:92px 64px 72px!important}
+.slab{border-radius:0 0 50% 50%/0 0 70px 70px;border-bottom:8px solid #D7263D}.slabr{border-radius:50% 50% 0 0/70px 70px 0 0;border-top:8px solid #D7263D}
+.top{padding-bottom:300px}.story{padding-top:300px;display:block!important}
+.top>img,.top>video{top:auto!important;height:400px!important}.story>img{height:400px!important}
+.edge{display:none}.hud{display:none!important}.phone2{margin-top:0!important}
+.nav{font-size:31px!important}.nav svg{display:none}.card{padding:32px 26px!important}.pill{font-size:21px!important}
+}
+@media (prefers-reduced-motion:reduce){.ghost{animation:none}.item,.pill{transition:none}}
 
-    /* ── chrome ── */
-    .chrome-top {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 18px 30px;
-      background: linear-gradient(180deg, rgba(5,5,7,.72), transparent);
-    }
-    .chrome-top .brand { font-family: 'Archivo Black'; font-size: 15px; letter-spacing: .22em; text-transform: uppercase; }
-    .chrome-top nav { display: flex; align-items: center; gap: 14px; }
-    .chrome-top a.cta {
-      font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-      padding: 10px 20px; border: 1px solid rgba(245,245,246,.4); border-radius: 3px;
-      transition: background .25s, border-color .25s;
-    }
-    .chrome-top a.cta:hover { background: rgba(245,245,246,.12); border-color: var(--ink); }
-    .chrome-top a.cta.solid { background: var(--a); border-color: var(--a); color: #08080a; }
-    .chrome-top a.cta.solid:hover { filter: brightness(1.08); }
-    .chrome-top .sound { font: 700 13px/1 'Archivo', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: rgba(5,5,7,.35); padding: 9px 16px; border: 1px solid rgba(245,245,246,.4); border-radius: 3px; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; transition: background .25s, border-color .25s, color .25s; }
-    .chrome-top .sound[hidden] { display: none; }
-    .chrome-top .sound:hover { background: rgba(245,245,246,.12); border-color: var(--ink); }
-    .chrome-top .sound svg { width: 18px; height: 18px; }
-    .chrome-top .sound .w { display: none; }
-    .chrome-top .sound.on { border-color: var(--a); color: var(--a); }
-    .chrome-top .sound.on .w { display: inline; }
-    .chrome-top .sound.on .x { display: none; }
-
-    .timeline {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-      padding: 14px 30px 16px;
-      display: flex; align-items: center; gap: 18px;
-      background: linear-gradient(0deg, rgba(5,5,7,.8), transparent);
-      font-variant-numeric: tabular-nums;
-    }
-    .tl-label { font-size: 12px; font-weight: 700; letter-spacing: .18em; color: rgba(245,245,246,.75); white-space: nowrap; text-transform: uppercase; }
-    .tl-track { flex: 1; height: 2px; background: rgba(245,245,246,.18); position: relative; }
-    .tl-fill { position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .2s linear; }
-
-    /* ── frames ── */
-    .frame {
-      position: relative; min-height: 100svh;
-      display: flex; align-items: flex-end;
-      overflow: hidden;
-      padding: 110px 30px 92px;
-    }
-    .frame-bg { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #0d0d10; }
-    .frame-bg > img, .frame-bg > video {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      transform: scale(1.12);
-    }
-    .frame-bg > video { z-index: 1; }
-    #hero .frame-bg > img, #hero .frame-bg > video { object-position: 62% 50%; } /* keeps the lane in view on phones */
-    .frame.on .frame-bg > img, .frame.on .frame-bg > video { animation: burns 16s cubic-bezier(.2,.4,.4,1) forwards; }
-    @keyframes burns { from { transform: scale(1.12) } to { transform: scale(1.0) } }
-    .frame-bg::after {
-      content: ''; position: absolute; inset: 0; z-index: 2;
-      background:
-        linear-gradient(180deg, rgba(5,5,7,.55) 0%, rgba(5,5,7,.1) 30%, rgba(5,5,7,.15) 55%, rgba(5,5,7,.9) 100%),
-        linear-gradient(100deg, rgba(5,5,7,.84) 0%, rgba(5,5,7,.3) 45%, transparent 70%);
-    }
-    #hero .frame-bg::after {
-      background:
-        linear-gradient(180deg, rgba(5,5,7,.5) 0%, transparent 25%, transparent 50%, rgba(5,5,7,.92) 100%),
-        linear-gradient(100deg, rgba(5,5,7,.7) 0%, rgba(5,5,7,.15) 45%, transparent 65%);
-    }
-
-    .credit { position: relative; z-index: 3; max-width: 1500px; width: 100%; margin: 0 auto; }
-    .kick {
-      display: inline-flex; align-items: center; gap: 12px;
-      font-size: 12.5px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
-      color: var(--a); margin-bottom: 16px;
-    }
-    .kick::before { content: ''; width: 30px; height: 1.5px; background: var(--a); }
-    .frame h1 { font-size: clamp(3.4rem, 11vw, 9.5rem); margin-bottom: 22px; text-shadow: 0 4px 30px rgba(0,0,0,.6); }
-    .frame h2 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); max-width: 15ch; margin-bottom: 20px; text-shadow: 0 4px 30px rgba(0,0,0,.6); }
-    .logline { font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 500; max-width: 56ch; color: #e4e4e7; margin-bottom: 24px; text-shadow: 0 2px 14px rgba(0,0,0,.7); }
-    .logline strong { color: #fff; }
-
-    .credit-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: rgba(245,245,246,.16); border: 1px solid rgba(245,245,246,.16); max-width: 940px; margin-bottom: 24px; }
-    .credit-cell { background: rgba(5,5,7,.68); padding: 16px 18px; backdrop-filter: blur(2px); }
-    .credit-cell b { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--a); margin-bottom: 6px; }
-    .credit-cell b i { font-style: normal; color: rgba(245,245,246,.45); margin-right: 8px; }
-    .credit-cell span { font-size: 14px; color: #d4d4d8; line-height: 1.5; display: block; }
-
-    .frame-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
-    .role-tag { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(245,245,246,.8); }
-    .role-tag em { font-style: normal; color: var(--a); }
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      font: 800 13px/1 'Archivo', sans-serif; letter-spacing: .08em; text-transform: uppercase;
-      padding: 15px 26px; border-radius: 3px; border: none; cursor: pointer;
-      background: var(--a); color: #08080a;
-      box-shadow: 0 10px 26px -10px rgba(0,0,0,.65);
-      transition: transform .2s, filter .2s;
-    }
-    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .btn.line { background: transparent; color: var(--ink); border: 1px solid rgba(245,245,246,.4); box-shadow: none; }
-    .btn.line:hover { border-color: var(--a); color: var(--a); filter: none; }
-    .btn svg { width: 17px; height: 17px; }
-
-    /* stagger */
-    .rv { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s cubic-bezier(.16,1,.3,1); }
-    .on .rv { opacity: 1; transform: none; }
-    .on .rv:nth-child(1) { transition-delay: .08s } .on .rv:nth-child(2) { transition-delay: .18s }
-    .on .rv:nth-child(3) { transition-delay: .28s } .on .rv:nth-child(4) { transition-delay: .38s }
-    .on .rv:nth-child(5) { transition-delay: .48s }
-
-    /* hero side note */
-    #hero .who { position: absolute; top: 96px; right: 30px; z-index: 3; text-align: right; font-size: 13.5px; font-weight: 600; color: rgba(245,245,246,.92); line-height: 1.8; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 2px 16px rgba(0,0,0,.8); }
-    #hero .who b { color: #fff; }
-    #hero .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; margin-right: 7px; animation: pulse 2.4s infinite; }
-    @keyframes pulse { 50% { opacity: .35 } }
-
-    /* phones standing in the play frame */
-    .phones {
-      position: absolute; right: 5vw; bottom: 15vh; z-index: 3;
-      display: flex; gap: 22px; align-items: flex-end;
-      transform: translateY(30px); opacity: 0;
-      transition: transform .9s .3s cubic-bezier(.16,1,.3,1), opacity .8s .3s;
-    }
-    .on .phones { transform: none; opacity: 1; }
-    .phone { width: min(15vw, 210px); padding: 8px; background: #111114; border: 1px solid rgba(245,245,246,.18); border-radius: 26px; box-shadow: 0 34px 70px -18px rgba(0,0,0,.85); }
-    .phone img { display: block; width: 100%; border-radius: 19px; }
-    .phone:first-child { margin-bottom: 44px; }
-    #play .credit-grid { max-width: min(940px, 60vw); }
-    #play h2 { max-width: min(15ch, 62vw); }
-
-    /* trailer */
-    #trailer { align-items: center; justify-content: center; }
-    #trailer .credit { text-align: center; }
-    #trailer .player-wrap { position: relative; width: min(1100px, 100%); aspect-ratio: 16/9; margin: 0 auto; border: 1px solid rgba(245,245,246,.2); box-shadow: 0 34px 70px -18px rgba(0,0,0,.8); background: #000; }
-    #trailer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-
-    /* flat sections */
-    .flat { position: relative; padding: 120px 30px; max-width: 1240px; margin: 0 auto; }
-    .flat h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 40px; }
-    .works-list { border-top: 1px solid rgba(245,245,246,.14); }
-    .work-row {
-      display: grid; grid-template-columns: minmax(160px, 300px) 1fr auto; gap: 20px; align-items: baseline;
-      padding: 26px 0; border-bottom: 1px solid rgba(245,245,246,.14);
-      transition: background .25s, transform .25s;
-    }
-    .work-row:hover { background: rgba(245,245,246,.04); transform: translateX(12px); }
-    .work-row h3 { font-family: 'Archivo Black'; font-size: 22px; text-transform: uppercase; letter-spacing: .02em; }
-    .work-row p { font-size: 15px; color: #a1a1aa; max-width: 64ch; }
-    .wtag { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #71717a; white-space: nowrap; }
-    .wtag.live { color: var(--a); }
-
-    /* gallery */
-    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(245,245,246,.14); border: 1px solid rgba(245,245,246,.14); }
-    .shots button { all: unset; cursor: zoom-in; display: block; overflow: hidden; background: #0a0a0d; position: relative; }
-    .shots img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.16,1,.3,1), opacity .3s; opacity: .9; }
-    .shots button:hover img { transform: scale(1.04); opacity: 1; }
-    .shots figcaption { position: absolute; left: 14px; bottom: 12px; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(245,245,246,.85); text-shadow: 0 2px 10px #000; }
-
-    .lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(5,5,7,.94); display: none; align-items: center; justify-content: center; padding: 40px; cursor: zoom-out; }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 100%; max-height: 100%; box-shadow: 0 30px 80px rgba(0,0,0,.8); }
-
-    /* download */
-    #download { align-items: center; text-align: center; }
-    #download .frame-bg { background: radial-gradient(ellipse at 50% 85%, rgba(242,101,79,.18), transparent 60%), var(--ground); }
-    #download .frame-bg::after { display: none; }
-    #download .credit { display: grid; justify-items: center; }
-    #download h2 { max-width: none; }
-    .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(245,245,246,.16); border: 1px solid rgba(245,245,246,.16); width: min(940px, 100%); margin: 10px 0 22px; text-align: left; }
-    .dl { background: rgba(10,10,13,.9); padding: 28px; display: flex; flex-direction: column; }
-    .dl b.lbl { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--a); }
-    .dl h3 { font-family: 'Archivo Black'; font-size: 24px; text-transform: uppercase; margin: 6px 0 14px; }
-    .dl ol { padding-left: 18px; color: #a1a1aa; font-size: 14.5px; display: grid; gap: 6px; margin-bottom: 24px; }
-    .dl ol b { color: #e4e4e7; }
-    .dl .btn { align-self: flex-start; margin-top: auto; }
-    .needs { font-size: 13.5px; color: #a1a1aa; max-width: 70ch; }
-    details { margin-top: 18px; font-size: 14px; color: #a1a1aa; max-width: 70ch; text-align: left; }
-    summary { cursor: pointer; font-weight: 700; color: #e4e4e7; text-align: center; letter-spacing: .04em; }
-    details ul { margin-top: 12px; padding-left: 18px; display: grid; gap: 8px; }
-    details b { color: #e4e4e7; }
-
-    footer { padding: 40px 30px 80px; border-top: 1px solid rgba(245,245,246,.1); }
-    footer .row { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #71717a; }
-    footer a:hover { color: var(--ink); }
-    footer .links { display: flex; gap: 22px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 12px; }
-
-    /* ── maroon panels, matching the in-game menu ── */
-    .mframe { --maroon: #24101a; --maroon-2: #3a1621; --maroon-3: #4d1c29; --cream: #f3e7d4; --gold: #d8a94f; --red: #b8392d;
-      background: #160a0f; align-items: stretch; padding: 0; }
-    .mframe .frame-bg::after { background: linear-gradient(180deg, rgba(10,4,7,.45) 0%, transparent 22%, transparent 75%, rgba(10,4,7,.6) 100%); }
-    .mkick { font: 700 12.5px/1 'Archivo', sans-serif; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
-    .mtitle { font: 800 clamp(2.2rem, 4.2vw, 3.9rem)/1.02 'Archivo', sans-serif; text-transform: uppercase; color: var(--cream); letter-spacing: .005em; }
-    .gold-rule { width: 110px; height: 4px; background: var(--gold); margin: 26px 0 28px; }
-
-    /* the idea: a maroon slab like the menu panel */
-    .slab { position: relative; z-index: 3; width: min(700px, 47vw); background: rgba(36,16,26,.95); display: flex; align-items: center; padding: 120px 56px 100px 30px; box-shadow: 30px 0 60px -30px rgba(0,0,0,.7); }
-    .slab-in { max-width: 560px; margin-left: max(0px, calc((100vw - 1500px) / 2)); }
-    .slab p { color: #e6d6c2; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.65; margin-bottom: 16px; max-width: 48ch; }
-    .msteps { display: grid; gap: 10px; margin: 30px 0 30px; }
-    .mstep { display: flex; gap: 18px; align-items: baseline; padding: 15px 34px 15px 30px; background: var(--maroon-2); clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); max-width: 440px; }
-    .mstep b { font: 800 13px/1 'Archivo', sans-serif; letter-spacing: .14em; color: var(--gold); }
-    .mstep span { font: 700 14.5px/1.3 'Archivo', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--cream); }
-    .sig { font: 700 12px/1 'Archivo', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: rgba(243,231,212,.6); }
-    #idea .phones { bottom: auto; top: 50%; transform: translateY(-40%); right: 6vw; }
-    #idea.on .phones { transform: translateY(-50%); }
-
-    /* roadmap + download: centred maroon sheet over the lounge */
-    #roadmap .frame-bg::after, #trailer .frame-bg::after { background: rgba(22,9,14,.86); }
-    #download .frame-bg { background: radial-gradient(ellipse at 50% 100%, rgba(184,57,45,.22), transparent 60%), #1a0b11; }
-    #download .frame-bg::after { display: none; }
-    .road { position: relative; z-index: 3; width: min(1100px, 100%); margin: auto; padding: 120px 30px 100px; }
-    .stage-key { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 340px; margin-left: auto; margin-bottom: 10px; padding-right: 34px; box-sizing: content-box; }
-    .stage-key span { font: 700 10.5px/1 'Archivo', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(243,231,212,.5); text-align: center; }
-    .road-list { display: grid; gap: 12px; }
-    .road-row { display: grid; grid-template-columns: 210px 1fr 340px; gap: 28px; align-items: center; padding: 22px 34px; background: var(--maroon-2); clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
-    .road-row.now { background: var(--maroon-3); }
-    .road-row h3 { font: 800 22px/1.1 'Archivo', sans-serif; text-transform: uppercase; color: var(--cream); letter-spacing: .02em; }
-    .road-row p { color: #e0cfba; font-size: 15.5px; line-height: 1.5; }
-    .track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .track i { height: 8px; background: rgba(243,231,212,.13); transform: skewX(-20deg); }
-    .road-row[style*="--n:1"] .track i:nth-child(-n+1),
-    .road-row[style*="--n:2"] .track i:nth-child(-n+2),
-    .road-row[style*="--n:3"] .track i:nth-child(-n+3) { background: var(--gold); }
-    .road-row.now .track i:nth-child(4) { background: repeating-linear-gradient(90deg, rgba(216,169,79,.55) 0 4px, transparent 4px 8px); }
-    .road-more { padding: 18px 34px; border: 1px dashed rgba(243,231,212,.25); color: rgba(243,231,212,.7); font: 700 13px/1.3 'Archivo', sans-serif; letter-spacing: .12em; text-transform: uppercase; text-align: center; }
-
-    #download.mframe { text-align: left; align-items: stretch; }
-    .slab .mtitle { font-size: clamp(1.9rem, 2.9vw, 2.9rem); }
-    .mlead { color: #e6d6c2; font-size: 1.1rem; margin-bottom: 10px; }
-    .mnotes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
-    .mnote-box { border-left: 3px solid var(--gold); background: rgba(58,22,33,.6); padding: 16px 20px; }
-    .mnote-box b { display: block; font: 700 11.5px/1 'Archivo', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
-    .mnote-box span { color: #e0cfba; font-size: 14.5px; line-height: 1.5; }
-    .mnote { color: rgba(243,231,212,.6); font-size: .92rem; font-style: italic; margin-bottom: 26px; }
-    .mframe .dl-grid { background: transparent; border: 0; gap: 14px; width: 100%; margin: 0 0 18px; }
-    .mframe .dl { background: var(--maroon-2); clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); padding: 30px 40px; }
-    .mframe .dl b.lbl { color: var(--gold); }
-    .mframe .dl h3 { font: 800 24px/1.1 'Archivo', sans-serif; color: var(--cream); }
-    .mframe .dl ol { color: #d9c7b1; }
-    .mframe .dl ol b { color: var(--cream); }
-    .mbtn { align-self: flex-start; margin-top: auto; display: inline-block; font: 800 13px/1 'Archivo', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--red); padding: 16px 34px 16px 30px; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); transition: filter .2s, transform .2s; }
-    .mbtn:hover { filter: brightness(1.12); transform: translateX(4px); }
-    .mframe details { color: #d9c7b1; max-width: none; text-align: left; }
-    .mframe summary { color: var(--cream); text-align: left; }
-    .mframe details b { color: var(--cream); }
-
-    @media (max-width: 1100px) {
-      .slab { width: 100%; padding: 110px 30px 100px; background: rgba(36,16,26,.9); }
-      .slab-in { margin-left: 0; }
-    }
-    @media (max-width: 900px) {
-      .road { padding: 96px 20px 96px; }
-      .road-row { grid-template-columns: 1fr; gap: 10px; padding: 20px 26px; }
-      .stage-key { width: auto; margin-left: 0; padding: 0 26px; }
-      .mframe .dl { padding: 26px 28px; }
-      .slab { padding: 96px 20px 96px; }
-      .frame.mframe { padding: 0; }
-      .mnotes { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .rv, .phones { opacity: 1 !important; transform: none !important; transition: none !important; }
-      .frame.on .frame-bg > img, .frame.on .frame-bg > video { animation: none; transform: scale(1.02); }
-      #hero .dot { animation: none; }
-    }
-    @media (max-width: 1100px) { .phones { display: none; } }
-    @media (max-width: 900px) {
-      .frame { padding: 96px 20px 96px; flex-direction: column; align-items: stretch; justify-content: flex-end; }
-      .credit-grid, .dl-grid, #play .credit-grid { grid-template-columns: 1fr; max-width: none; }
-      #hero .who { position: relative; top: auto; right: auto; text-align: left; margin-bottom: 18px; }
-      .work-row { grid-template-columns: 1fr; gap: 6px; }
-      .shots { grid-template-columns: 1fr; }
-      .chrome-top { padding: 14px 20px; }
-      .chrome-top a.cta.hide-sm { display: none; }
-      .chrome-top .sound span { display: none; }
-      .chrome-top .sound { padding: 9px 11px; }
-      .timeline { padding: 12px 20px 14px; }
-      .flat { padding: 90px 20px; }
-    }
-    @media (max-width: 600px) {
-      .frame h2 { font-size: clamp(1.9rem, 10vw, 2.6rem); }
-      .logline { font-size: 15px; }
-      .tl-label:first-child { display: none; }
-      .kick { font-size: 11px; letter-spacing: .16em; }
-    }
+#sound{position:absolute;right:28px;top:28px;z-index:3;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#4A1626;color:#F4E9D8;font:400 18px Anton,Impact,sans-serif;letter-spacing:.06em;cursor:pointer}
+#sound:hover{background:#5E1D31}#sound:focus-visible{outline:3px solid #F4E9D8;outline-offset:3px}
+#hero-video,#throw-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s;pointer-events:none}
+#hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%;opacity:0;transition:opacity 1s;pointer-events:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
 
-  <header class="chrome-top">
-    <a class="brand" href="#hero">Gyro Sports</a>
-    <nav>
-      <a class="cta hide-sm" href="#idea">The idea</a>
-      <button class="cta sound" id="sound" type="button" hidden aria-pressed="false" title="Music on / off">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><g class="w"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></g><g class="x"><path d="M16 9l6 6M22 9l-6 6"/></g></svg>
-        <span>Sound off</span>
-      </button>
-      <a class="cta solid" href="#download">Free demo</a>
-    </nav>
-  </header>
+<div style="background: #120710; color: #F4E9D8; font-family: Archivo, system-ui, sans-serif; font-weight: 500; font-size: 18px; line-height: 1.55; overflow: hidden">
 
-  <div class="timeline" aria-hidden="true">
-    <span class="tl-label" id="tl-name">Title</span>
-    <div class="tl-track"><div class="tl-fill" id="tl-fill"></div></div>
-    <span class="tl-label" id="tl-count">01 / 04</span>
-  </div>
+<header class="top" style="position: relative; min-height: 820px; display: flex; flex-direction: column; justify-content: space-between">
+<img src="assets/hero-start.jpg" alt="The GyroSports bowling lounge, lit orange on the left and blue on the right" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%">
+<div class="slab edge" aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 672px; background: #D7263D"></div>
+<div class="slab" style="position: relative; width: 660px; min-height: 820px; box-sizing: border-box; padding: 88px 90px 72px 72px; background: #1A0A12; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 40px">
+<div class="ghost" aria-hidden="true" style="position: absolute; left: -16px; top: -20px; font-family: Anton, Impact, sans-serif; font-size: 230px; line-height: .92; color: #2C1019; white-space: nowrap">GYRO<br>GYRO<br>GYRO<br>GYRO<br>GYRO</div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 14px">
+<div style="font-weight: 800; font-size: 14px; letter-spacing: .24em">LOCAL MULTIPLAYER PARTY GAME</div>
+<h1 style="margin: 0; text-transform: uppercase; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(76px, 20vw, 136px); line-height: .96; letter-spacing: .02em; text-shadow: 7px 7px 0 #D7263D"><span style="display: block; font-size: .36em; line-height: 1.25; letter-spacing: .04em; text-shadow: 4px 4px 0 #D7263D">Ebad018's</span>Gyro<br>Sports</h1>
+<p style="margin: 12px 0 0; max-width: 24em; font-size: 20px; color: #E9CFC0"><strong style="color: #F4E9D8">Every player's phone is the motion controller.</strong> Swing it to bowl. No console, no gamepads, nothing extra to buy.</p>
+</div>
+<nav class="nav" aria-label="Main" style="position: relative; display: flex; flex-direction: column; gap: 4px; font-family: Anton, Impact, sans-serif; font-size: 42px; line-height: 1.3; letter-spacing: .04em">
+<a class="item" href="#download" style="display: flex; align-items: baseline; gap: 18px; text-decoration: none; text-shadow: 4px 4px 0 #D7263D; transform-origin: left center; transform: translateX(26px) rotate(-1deg)"><span style="font: 800 14px Archivo, sans-serif; letter-spacing: .14em; text-shadow: none">01</span>GET THE FREE DEMO<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="item" href="#phones" style="display: flex; align-items: baseline; gap: 18px; text-decoration: none; color: #E9CFC0; text-shadow: 4px 4px 0 #D7263D; transform-origin: left center; transform: translateX(18px) rotate(1deg)"><span style="font: 800 14px Archivo, sans-serif; letter-spacing: .14em; text-shadow: none">02</span>HOW IT PLAYS</a>
+<a class="item" href="#roadmap" style="display: flex; align-items: baseline; gap: 18px; text-decoration: none; color: #E9CFC0; text-shadow: 4px 4px 0 #D7263D; transform-origin: left center; transform: translateX(0) rotate(3deg)"><span style="font: 800 14px Archivo, sans-serif; letter-spacing: .14em; text-shadow: none">03</span>ROADMAP</a>
+</nav>
+</div>
+<div class="hud" style="position: absolute; right: 56px; bottom: 48px; background: #4A1230; border-left: 8px solid #D7263D; border-bottom: 4px solid #D7263D; padding: 16px 40px 14px 28px; transform: skewX(-10deg)">
+<div style="transform: skewX(10deg)">
+<div style="font-weight: 800; font-size: 13px; letter-spacing: .14em">WINDOWS PC + ANDROID PHONES</div>
+<div style="font-family: Anton, Impact, sans-serif; font-size: 44px; line-height: 1.15; letter-spacing: .03em; text-shadow: 4px 4px 0 #D7263D">1–8 PLAYERS, ONE ROOM</div>
+</div>
+</div>
+</header>
 
-  <main>
+<section id="phones" style="position: relative; padding: 130px 6vw 120px">
+<div class="ghost" aria-hidden="true" style="position: absolute; right: -30px; top: 60px; font-family: Anton, Impact, sans-serif; font-size: 300px; line-height: .92; color: #1E0B16; white-space: nowrap">SWING<br>SWING<br>SWING</div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 72px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 7vw, 88px); line-height: 1.04; letter-spacing: .02em; text-shadow: 5px 5px 0 #D7263D">YOUR PHONE IS THE BOWLING ARM</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<li style="display: flex; gap: 24px; padding: 22px 0; border-top: 2px solid #4A1626"><span style="font-family: Anton, Impact, sans-serif; font-size: 40px; line-height: 1; color: #F0566A; min-width: 48px">01</span><span><strong style="display: block; font-size: 21px">Start the game on the PC</strong><span style="color: #E9CFC0">Put it on the TV if you have one nearby.</span></span></li>
+<li style="display: flex; gap: 24px; padding: 22px 0; border-top: 2px solid #4A1626"><span style="font-family: Anton, Impact, sans-serif; font-size: 40px; line-height: 1; color: #F0566A; min-width: 48px">02</span><span><strong style="display: block; font-size: 21px">Everyone joins from their phone</strong><span style="color: #E9CFC0">Same Wi-Fi, pick a ball, type a name, tap Connect.</span></span></li>
+<li style="display: flex; gap: 24px; padding: 22px 0; border-top: 2px solid #4A1626; border-bottom: 2px solid #4A1626"><span style="font-family: Anton, Impact, sans-serif; font-size: 40px; line-height: 1; color: #F0566A; min-width: 48px">03</span><span><strong style="display: block; font-size: 21px">Hold, swing, let go</strong><span style="color: #E9CFC0">Swing it like the real thing. Aim drifted? Tap Centre Aim.</span></span></li>
+</ol>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 36px">
+<figure style="margin: 0; width: 262px; display: flex; flex-direction: column; gap: 18px; align-items: center">
+<img src="assets/phone-join.png" loading="lazy" alt="Phone app join screen: pick a ball, add player names, and connect" style="width: 100%; box-sizing: border-box; border: 8px solid #3A1522; border-radius: 40px; display: block">
+<figcaption style="font-family: Anton, Impact, sans-serif; font-size: 24px; letter-spacing: .04em">PICK A BALL AND JOIN</figcaption>
+</figure>
+<figure class="phone2" style="margin: 72px 0 0; width: 262px; display: flex; flex-direction: column; gap: 18px; align-items: center">
+<img src="assets/phone-bowl.png" loading="lazy" alt="Phone app bowling screen: a big round Hold button with Centre Aim below it" style="width: 100%; box-sizing: border-box; border: 8px solid #3A1522; border-radius: 40px; display: block">
+<figcaption style="font-family: Anton, Impact, sans-serif; font-size: 24px; letter-spacing: .04em">HOLD, SWING, LET GO</figcaption>
+</figure>
+</div>
+</div>
+</section>
 
-    <!-- ═══ TITLE ═══
-         Background video: assets/hero.mp4 (a silent bowling throw that loops).
-         Music for the Sound button: assets/hero-music.m4a. The still shows until the video loads. -->
-    <section class="frame" id="hero" data-name="Title">
-      <div class="frame-bg" data-video="assets/hero.mp4"><img src="assets/hero-start.jpg" alt=""></div>
-      <div class="credit">
-        <div class="who rv">
-          <span class="dot"></span><b>Free demo available</b><br>
-          Windows PC + Android phones<br>
-          1&ndash;8 players &middot; same room
-        </div>
-        <div class="kick rv">Local multiplayer &middot; Party &middot; Sports</div>
-        <h1 class="display rv">Gyro<br>Sports</h1>
-        <p class="logline rv"><strong>Every player's phone is the motion controller.</strong> Swing it to bowl. No console, no gamepads, nothing extra to buy.</p>
-        <div class="frame-meta rv">
-          <a class="btn" href="#download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
-            Download the demo
-          </a>
-          <a class="btn line" href="#idea">The idea</a>
-          <span class="role-tag">Scroll <em>▼</em></span>
-        </div>
-      </div>
-    </section>
+<section aria-label="Gameplay video" class="play" style="position: relative; aspect-ratio: 16 / 9; max-height: 100vh; width: 100%; overflow: hidden">
+<img src="assets/throw.jpg" loading="lazy" alt="A bowling throw in the game, with wind streaks around the ball" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+</section>
 
-    <!-- ═══ THE IDEA ═══ styled after the in-game menu: maroon slab on the left, the lounge on the right -->
-    <section class="frame mframe" id="idea" data-name="The idea">
-      <div class="frame-bg"><img src="assets/bg-idea.jpg" alt="" loading="lazy"></div>
-      <div class="phones" aria-hidden="true">
-        <div class="phone"><img src="assets/phone-join.jpg" alt="" loading="lazy"></div>
-        <div class="phone"><img src="assets/phone-bowl.jpg" alt="" loading="lazy"></div>
-      </div>
-      <div class="slab">
-        <div class="slab-in">
-          <div class="mkick rv">The idea</div>
-          <h2 class="mtitle rv">A motion controller<br>in every pocket!</h2>
-          <div class="gold-rule rv"></div>
-          <p class="rv">Your phone is already an expensive motion controller. Gyro Sports puts it to work.</p>
-          <p class="rv">I grew up on the Wii, PlayStation Move and Kinect, and I wanted to bring that family party fun back to the lounge. So that's what I started building.</p>
-          <div class="msteps rv">
-            <div class="mstep"><b>01</b><span>Start the game on the PC</span></div>
-            <div class="mstep"><b>02</b><span>Everyone joins from their phone</span></div>
-            <div class="mstep"><b>03</b><span>Swing it like the real thing</span></div>
-          </div>
-          <div class="sig rv">Ibad Ullah &middot; developer</div>
-        </div>
-      </div>
-    </section>
+<section id="idea" class="story" style="position: relative; min-height: 720px; display: flex; justify-content: flex-end">
+<img src="assets/seats.jpg" loading="lazy" alt="Lounge chairs, a long red bench and the ball rack" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%">
+<div class="slabr edge" aria-hidden="true" style="position: absolute; right: 0; top: 0; bottom: 0; width: 772px; background: #D7263D"></div>
+<div class="slabr" style="position: relative; width: 760px; box-sizing: border-box; padding: 96px 72px 96px 150px; background: #1A0A12; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(42px, 5vw, 68px); line-height: 1.08; letter-spacing: .02em; text-shadow: 5px 5px 0 #D7263D">A MOTION CONTROLLER IN EVERY POCKET</h2>
+<p style="margin: 0; font-size: 20px">Your phone is already an expensive motion controller. GyroSports puts it to work.</p>
+<p style="margin: 0; color: #E9CFC0">I grew up on the Wii, PlayStation Move and Kinect, and I wanted to bring that family party fun back to the lounge. So that's what I started building.</p>
+<p style="margin: 0; font-weight: 800">Ibad Ullah, developer</p>
+</div>
+</section>
 
-    <!-- ═══ TRAILER ═══
-         Paste your YouTube video ID into data-youtube (the part after "v=").
-         While it is empty this frame stays hidden. -->
-    <section class="frame mframe" id="trailer" data-name="Trailer" data-youtube="" hidden>
-      <div class="frame-bg"><img src="assets/bg-roadmap.jpg" alt="" loading="lazy"></div>
-      <div class="credit">
-        <div class="mkick rv">Trailer</div>
-        <div class="player-wrap rv"></div>
-      </div>
-    </section>
+<section id="roadmap" style="padding: 130px 6vw">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 60px">
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 7vw, 88px); line-height: 1.04; letter-spacing: .02em; text-shadow: 5px 5px 0 #D7263D">ROADMAP</h2>
+<p style="margin: 0; max-width: 30em; color: #E9CFC0">Four pins per sport: idea, prototype, playable, polished. Bowling is one pin away.</p>
+</div>
+<div style="display: flex; flex-direction: column">
 
-    <!-- ═══ ROADMAP ═══ -->
-    <section class="frame mframe" id="roadmap" data-name="Roadmap">
-      <div class="frame-bg"><img src="assets/bg-roadmap.jpg" alt="" loading="lazy"></div>
-      <div class="road">
-        <div class="mkick rv">Progress so far</div>
-        <h2 class="mtitle rv">Roadmap</h2>
-        <div class="gold-rule rv"></div>
-        <div class="stage-key rv" aria-hidden="true"><span>Idea</span><span>Prototype</span><span>Playable</span><span>Polished</span></div>
-        <div class="road-list rv">
-          <div class="road-row now" style="--n:3">
-            <h3>Bowling</h3>
-            <p>Done, with audio. The full gameplay loop is complete. It needs a little more polish.</p>
-            <div class="track" role="img" aria-label="Stage: playable, polishing"><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="road-row" style="--n:2">
-            <h3>Mini-golf</h3>
-            <p>Prototype phase.</p>
-            <div class="track" role="img" aria-label="Stage: prototype"><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="road-row" style="--n:1">
-            <h3>Cricket</h3>
-            <p>Idea phase.</p>
-            <div class="track" role="img" aria-label="Stage: idea"><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="road-row" style="--n:1">
-            <h3>Table tennis</h3>
-            <p>Idea phase.</p>
-            <div class="track" role="img" aria-label="Stage: idea"><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="road-more">+ More modes may be added later on.</div>
-        </div>
-      </div>
-    </section>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; padding: 26px 0; border-top: 2px solid #4A1626">
+<h3 style="margin: 0; flex: 1 1 300px; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 46px; line-height: 1.15; letter-spacing: .03em">BOWLING</h3>
+<p style="margin: 0; flex: 2 1 340px; color: #E9CFC0">Playable now. The full gameplay loop is complete, with audio. It needs a little more polish.</p>
+<div role="img" aria-label="Stage 3 of 4: playable" style="display: flex; gap: 14px">
 
-    <!-- ═══ DOWNLOAD ═══
-         Buttons fetch the newest GitHub Release of this repository.
-         Release files must be named exactly: GyroSports-Windows.zip and GyroController.apk -->
-    <section class="frame mframe" id="download" data-name="Download">
-      <div class="frame-bg"></div>
-      <div class="road">
-        <div class="mkick rv">Free demo</div>
-        <h2 class="mtitle rv">Want to try the game?</h2>
-        <div class="gold-rule rv"></div>
-        <p class="mlead rv">Here you go! The PC game goes on one computer and the controller app on each phone. Both are free.</p>
-        <p class="mnote rv">Please hold on tight to your phone. We're not responsible for any phones that slip and break while you play :)</p>
-        <div class="dl-grid rv">
-          <div class="dl">
-            <b class="lbl">Windows 10 / 11 &middot; .zip</b>
-            <h3>PC game</h3>
-            <ol>
-              <li>Unzip the folder anywhere.</li>
-              <li>Run <b>GyroSports.exe</b>.</li>
-              <li>If Windows Firewall asks, allow it on <b>Private networks</b>.</li>
-            </ol>
-            <a class="mbtn" data-dl="GyroSports-Windows.zip" href="https://github.com/Ebad018/GyroSportsWS/releases/latest">Download for Windows</a>
-          </div>
-          <div class="dl">
-            <b class="lbl">Android &middot; .apk</b>
-            <h3>Phone controller</h3>
-            <ol>
-              <li>Open this page on your phone and download the app.</li>
-              <li>Allow your browser to install unknown apps when asked.</li>
-              <li>Join the PC's Wi-Fi and tap <b>Connect automatically</b>.</li>
-            </ol>
-            <a class="mbtn" data-dl="GyroController.apk" href="https://github.com/Ebad018/GyroSportsWS/releases/latest">Download for Android</a>
-          </div>
-        </div>
-        <details class="rv">
-          <summary>Phone can't find the PC?</summary>
-          <ul>
-            <li>Set this Wi-Fi network to <b>Private</b> in Windows. Windows blocks local games on Public networks.</li>
-            <li>Guest and office networks often stop devices talking to each other. Try a home network or a phone hotspot.</li>
-            <li>Still nothing? Press <b>Show IP</b> in the PC lobby and type that address into the phone app.</li>
-          </ul>
-        </details>
-        <div class="mnotes rv">
-          <div class="mnote-box"><b>Early build</b><span>Please be patient with the game. It's super early in development, so expect bugs, incomplete features and crashes.</span></div>
-          <div class="mnote-box"><b>Android only for now</b><span>At the moment only an Android app is available. iPhone isn't supported yet, but it's planned.</span></div>
-        </div>
-      </div>
-    </section>
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="#F4E9D8" stroke="#F4E9D8" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#D7263D" stroke-width="2.5"></path></svg>
 
-  </main>
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="#F4E9D8" stroke="#F4E9D8" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#D7263D" stroke-width="2.5"></path></svg>
 
-  <footer>
-    <div class="row">
-      <span>&copy; <span id="y">2026</span> Ibad Ullah &middot; Gyro Sports is in development</span>
-      <span class="links">
-        <a href="https://ebad018.github.io/games.html">Portfolio</a>
-        <a href="https://github.com/Ebad018" target="_blank" rel="noopener">GitHub</a>
-      </span>
-    </div>
-  </footer>
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="#F4E9D8" stroke="#F4E9D8" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#D7263D" stroke-width="2.5"></path></svg>
 
-  <div class="lightbox" id="lb" role="dialog" aria-label="Screenshot"><img alt=""></div>
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="none" stroke="#7A3A4C" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#7A3A4C" stroke-width="2.5"></path></svg>
 
-  <script>
-    const REPO = 'Ebad018/GyroSportsWS';
-    document.getElementById('y').textContent = new Date().getFullYear();
+</div>
+</div>
 
-    // download buttons → newest release files
-    document.querySelectorAll('[data-dl]').forEach(a => {
-      a.href = `https://github.com/${REPO}/releases/latest/download/${a.dataset.dl}`;
-    });
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; padding: 26px 0; border-top: 2px solid #4A1626">
+<h3 style="margin: 0; flex: 1 1 300px; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 46px; line-height: 1.15; letter-spacing: .03em">MINI-GOLF</h3>
+<p style="margin: 0; flex: 2 1 340px; color: #E9CFC0">Prototype phase.</p>
+<div role="img" aria-label="Stage 2 of 4: prototype" style="display: flex; gap: 14px">
 
-    // trailer frame appears once a YouTube id is set
-    const trailer = document.getElementById('trailer');
-    const yt = trailer.dataset.youtube.trim();
-    if (yt) {
-      trailer.querySelector('.player-wrap').innerHTML =
-        `<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="Gyro Sports trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-      trailer.hidden = false;
-    }
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="#F4E9D8" stroke="#F4E9D8" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#D7263D" stroke-width="2.5"></path></svg>
 
-    // reveal + timeline
-    const frames = [...document.querySelectorAll('.frame, .flat')];
-    const named = [...document.querySelectorAll('.frame[data-name]')].filter(f => !f.hidden);
-    const tlFill = document.getElementById('tl-fill');
-    const tlName = document.getElementById('tl-name');
-    const tlCount = document.getElementById('tl-count');
-    const pad = n => String(n).padStart(2, '0');
-    tlCount.textContent = '01 / ' + pad(named.length);
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="#F4E9D8" stroke="#F4E9D8" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#D7263D" stroke-width="2.5"></path></svg>
 
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('on');
-        const i = named.indexOf(e.target);
-        if (i > -1) { tlName.textContent = e.target.dataset.name; tlCount.textContent = pad(i + 1) + ' / ' + pad(named.length); }
-      });
-    }, { threshold: 0.35 });
-    frames.forEach(f => obs.observe(f));
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="none" stroke="#7A3A4C" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#7A3A4C" stroke-width="2.5"></path></svg>
 
-    let ticking = false;
-    addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const max = document.documentElement.scrollHeight - innerHeight;
-        tlFill.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
-        ticking = false;
-      });
-    }, { passive: true });
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="none" stroke="#7A3A4C" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#7A3A4C" stroke-width="2.5"></path></svg>
 
-    // hero video: a silent loop that can't be paused or clicked. The Sound button plays the lounge
-    // music, which is its own file so it isn't cut off every time the short clip loops.
-    (() => {
-      const hero = document.getElementById('hero');
-      const host = hero.querySelector('.frame-bg[data-video]');
-      const btn = document.getElementById('sound');
-      const v = document.createElement('video');
-      v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
-      v.disablePictureInPicture = true;
-      v.setAttribute('muted', '');
-      v.setAttribute('disableremoteplayback', '');
-      v.setAttribute('aria-hidden', 'true');
-      v.tabIndex = -1;
-      v.style.cssText = 'opacity:0;transition:opacity 1.2s ease;pointer-events:none';
-      host.appendChild(v);
-      const keepPlaying = () => { if (!document.hidden && v.paused) v.play().catch(() => {}); };
-      // undo anything that pauses it (media keys, OS controls)
-      v.addEventListener('pause', keepPlaying);
-      v.addEventListener('playing', () => { v.style.opacity = '1'; }, { once: true });
-      v.addEventListener('error', () => { v.remove(); }, { once: true });
-      v.src = host.dataset.video;
-      v.play().catch(() => {});
+</div>
+</div>
 
-      const music = new Audio('assets/hero-music.m4a');
-      music.loop = true; music.preload = 'none'; music.volume = 0.7;
-      let wanted = true;
-      const render = () => {
-        const on = !music.paused;
-        btn.classList.toggle('on', on);
-        btn.setAttribute('aria-pressed', String(on));
-        btn.querySelector('span').textContent = on ? 'Sound on' : 'Sound off';
-      };
-      const playMusic = () => music.play().catch(() => {});
-      music.addEventListener('play', render);
-      music.addEventListener('pause', render);
-      btn.hidden = false; render();
-      btn.addEventListener('click', e => {
-        e.stopPropagation();
-        wanted = music.paused;
-        if (wanted) playMusic(); else music.pause();
-      });
-      // quiet while the tab is in the background
-      document.addEventListener('visibilitychange', () => {
-        keepPlaying();
-        if (document.hidden) music.pause(); else if (wanted && started) playMusic();
-      });
-      // browsers only allow sound after the visitor's first click or key press, so turn it on then
-      let started = false;
-      const firstTouch = e => {
-        ['pointerdown', 'keydown', 'touchstart'].forEach(t => removeEventListener(t, firstTouch, true));
-        started = true;
-        if (btn.contains(e.target)) return;   // the button's own click decides
-        playMusic();
-      };
-      ['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, firstTouch, { capture: true, passive: true }));
-    })();
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; padding: 26px 0; border-top: 2px solid #4A1626">
+<h3 style="margin: 0; flex: 1 1 300px; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 46px; line-height: 1.15; letter-spacing: .03em">CRICKET</h3>
+<p style="margin: 0; flex: 2 1 340px; color: #E9CFC0">Idea phase.</p>
+<div role="img" aria-label="Stage 1 of 4: idea" style="display: flex; gap: 14px">
 
-    // lightbox
-    const lb = document.getElementById('lb');
-    document.querySelectorAll('.shots button').forEach(b => b.addEventListener('click', () => {
-      lb.querySelector('img').src = b.dataset.full; lb.classList.add('open');
-    }));
-    lb.addEventListener('click', () => lb.classList.remove('open'));
-    addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="#F4E9D8" stroke="#F4E9D8" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#D7263D" stroke-width="2.5"></path></svg>
 
-    // on an Android phone, show the Android download first
-    if (/Android/i.test(navigator.userAgent)) {
-      const g = document.querySelector('.dl-grid'); g.prepend(g.lastElementChild);
-    }
-  </script>
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="none" stroke="#7A3A4C" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#7A3A4C" stroke-width="2.5"></path></svg>
+
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="none" stroke="#7A3A4C" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#7A3A4C" stroke-width="2.5"></path></svg>
+
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="none" stroke="#7A3A4C" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#7A3A4C" stroke-width="2.5"></path></svg>
+
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; padding: 26px 0; border-top: 2px solid #4A1626">
+<h3 style="margin: 0; flex: 1 1 300px; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 46px; line-height: 1.15; letter-spacing: .03em">TABLE TENNIS</h3>
+<p style="margin: 0; flex: 2 1 340px; color: #E9CFC0">Idea phase.</p>
+<div role="img" aria-label="Stage 1 of 4: idea" style="display: flex; gap: 14px">
+
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="#F4E9D8" stroke="#F4E9D8" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#D7263D" stroke-width="2.5"></path></svg>
+
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="none" stroke="#7A3A4C" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#7A3A4C" stroke-width="2.5"></path></svg>
+
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="none" stroke="#7A3A4C" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#7A3A4C" stroke-width="2.5"></path></svg>
+
+<svg width="30" height="70" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 2c5 0 7 4 7 8 0 6-3 9-3 14 0 7 8 13 8 25 0 9-3 15-5 19H8c-2-4-5-10-5-19 0-12 8-18 8-25 0-5-3-8-3-14 0-4 2-8 7-8z" fill="none" stroke="#7A3A4C" stroke-width="2.5"></path><path d="M11 19h8M10.5 24h9" stroke="#7A3A4C" stroke-width="2.5"></path></svg>
+
+</div>
+</div>
+<p style="margin: 0; padding-top: 26px; border-top: 2px solid #4A1626; color: #E9CFC0">More modes may be added later on.</p>
+</div>
+</div>
+</section>
+
+<section id="download" style="background: #C41F36; padding: 120px 6vw">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(52px, 8.4vw, 112px); line-height: 1.02; letter-spacing: .02em; text-shadow: 6px 6px 0 #4A0B17">YOUR TURN</h2>
+<p style="margin: 0; font-size: 21px; font-weight: 700; max-width: 36em">The PC game goes on one computer and the controller app on each phone. Both are free.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px">
+<div class="card" style="background: #1E0B14; border-radius: 36px; padding: 44px; display: flex; flex-direction: column; gap: 22px">
+<div><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 46px; line-height: 1.15; letter-spacing: .03em; text-shadow: 4px 4px 0 #D7263D">PC GAME</h3><span style="color: #E9CFC0">Windows 10 or 11, .zip</span></div>
+<ol style="margin: 0; padding-left: 22px; flex: 1; display: flex; flex-direction: column; gap: 8px"><li>Unzip the folder anywhere.</li><li>Run the game, <strong>GyroSports.exe</strong>.</li><li>If Windows Firewall asks, allow it on <strong>Private networks</strong>.</li></ol>
+<a class="pill" href="https://github.com/Ebad018/GyroSportsWS/releases/latest/download/GyroSports-Windows.zip" style="display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 72px; border-radius: 999px; background: #F4E9D8; color: #1E0B14; text-decoration: none; font-family: Anton, Impact, sans-serif; font-size: 26px; letter-spacing: .04em"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>DOWNLOAD FOR WINDOWS</a>
+</div>
+<div class="card" style="background: #1E0B14; border-radius: 36px; padding: 44px; display: flex; flex-direction: column; gap: 22px">
+<div><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 46px; line-height: 1.15; letter-spacing: .03em; text-shadow: 4px 4px 0 #D7263D">PHONE CONTROLLER</h3><span style="color: #E9CFC0">Android, .apk</span></div>
+<ol style="margin: 0; padding-left: 22px; flex: 1; display: flex; flex-direction: column; gap: 8px"><li>Open this page on your phone and download the app.</li><li>Allow your browser to install unknown apps when asked.</li><li>Join the PC's Wi-Fi and tap <strong>Connect</strong>.</li></ol>
+<a class="pill" href="https://github.com/Ebad018/GyroSportsWS/releases/latest/download/GyroController.apk" style="display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 72px; border-radius: 999px; background: #F4E9D8; color: #1E0B14; text-decoration: none; font-family: Anton, Impact, sans-serif; font-size: 26px; letter-spacing: .04em"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>DOWNLOAD FOR ANDROID</a>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 44px; font-weight: 700">
+<p style="margin: 0"><strong style="display: block; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: .04em">HOLD ON TIGHT</strong>We're not responsible for any phones that slip and break while you play :)</p>
+<p style="margin: 0"><strong style="display: block; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: .04em">EARLY BUILD</strong>It's super early in development, so expect bugs, incomplete features and crashes.</p>
+<p style="margin: 0"><strong style="display: block; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: .04em">ANDROID ONLY FOR NOW</strong>iPhone isn't supported yet, but it's planned.</p>
+</div>
+<details style="background: #1E0B14; border-radius: 28px; padding: 22px 32px">
+<summary style="cursor: pointer; font-family: Anton, Impact, sans-serif; font-size: 24px; letter-spacing: .04em; min-height: 44px; display: flex; align-items: center">PHONE CAN'T FIND THE PC?</summary>
+<ul style="margin: 12px 0 8px; padding-left: 22px; display: flex; flex-direction: column; gap: 8px"><li>Set this Wi-Fi network to <strong>Private</strong> in Windows. Windows blocks local games on Public networks.</li><li>Guest and office networks often stop devices talking to each other. Try a home network or a phone hotspot.</li><li>Still nothing? Press <strong>Show IP</strong> in the PC lobby and type that address into the phone app.</li></ul>
+</details>
+</div>
+</section>
+
+<footer style="padding: 36px 6vw; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 16px; color: #E9CFC0">
+<span>© 2026 Ibad Ullah. Ebad018's GyroSports is in development.</span>
+<span style="display: flex; gap: 28px"><a href="https://ebad018.github.io/games.html">Portfolio</a><a href="https://github.com/Ebad018">GitHub</a></span>
+</footer>
+</div>
+
+<script>
+// Two silent, looping videos over stills: assets/hero.mp4 behind the title and assets/throw.mp4 further down.
+// The Sound button plays assets/hero-music.m4a.
+(() => {
+  const hero = document.querySelector('header');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const videos = [];
+  const run = v => {
+    if (still.matches || document.hidden || !v.near) return v.pause();
+    if (!v.src) v.src = v.file;   // the lower video only loads when you get close to it
+    v.play().catch(() => {});
+  };
+  const near = new IntersectionObserver(es => es.forEach(e => { const v = e.target.video; v.near = e.isIntersecting; run(v); }), { rootMargin: '300px' });
+  const add = (box, id, file) => {
+    const v = document.createElement('video');
+    v.id = id; v.file = file; v.muted = true; v.loop = true; v.playsInline = true; v.tabIndex = -1; v.disablePictureInPicture = true;
+    v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true');
+    v.addEventListener('playing', () => { v.style.opacity = 1; }, { once: true });
+    v.addEventListener('error', () => { near.unobserve(box); v.remove(); }, { once: true });
+    box.querySelector('img').after(v);
+    box.video = v; videos.push(v); near.observe(box);
+  };
+  add(hero, 'hero-video', 'assets/hero.mp4');
+  add(document.querySelector('.play'), 'throw-video', 'assets/throw.mp4');
+  still.addEventListener('change', () => videos.forEach(run));
+
+  const music = new Audio('assets/hero-music.m4a');
+  music.loop = true; music.preload = 'none'; music.volume = 0.7;
+  const btn = document.createElement('button');
+  btn.id = 'sound'; btn.type = 'button';
+  hero.append(btn);
+  const render = () => { btn.textContent = music.paused ? 'SOUND OFF' : 'SOUND ON'; btn.setAttribute('aria-label', music.paused ? 'Sound is off. Turn it on' : 'Sound is on. Turn it off'); };
+  music.addEventListener('play', render); music.addEventListener('pause', render); render();
+  let wanted = false;
+  btn.addEventListener('click', () => { wanted = music.paused; wanted ? music.play().catch(() => {}) : music.pause(); });
+  document.addEventListener('visibilitychange', () => { videos.forEach(run); if (document.hidden) music.pause(); else if (wanted) music.play().catch(() => {}); });
+})();
+
+</script>
 </body>
 </html>
