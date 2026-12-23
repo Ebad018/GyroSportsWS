@@ -78,6 +78,7 @@
       transform: scale(1.12);
     }
     .frame-bg > video { z-index: 1; }
+    #hero .frame-bg > img, #hero .frame-bg > video { object-position: 62% 50%; } /* keeps the lane in view on phones */
     .frame.on .frame-bg > img, .frame.on .frame-bg > video { animation: burns 16s cubic-bezier(.2,.4,.4,1) forwards; }
     @keyframes burns { from { transform: scale(1.12) } to { transform: scale(1.0) } }
     .frame-bg::after {
@@ -334,8 +335,8 @@
   <main>
 
     <!-- ═══ TITLE ═══
-         Background video: assets/hero.mp4 (the main-menu camera recording, no UI).
-         Until that file exists, the poster image shows instead. -->
+         Background video: assets/hero.mp4 (a silent bowling throw that loops).
+         Music for the Sound button: assets/hero-music.m4a. The still shows until the video loads. -->
     <section class="frame" id="hero" data-name="Title">
       <div class="frame-bg" data-video="assets/hero.mp4"><img src="assets/hero-start.jpg" alt=""></div>
       <div class="credit">
@@ -537,8 +538,8 @@
       });
     }, { passive: true });
 
-    // hero video: plays by itself and can't be paused or clicked; only the sound can be toggled.
-    // It's stored as four pieces (GitHub's web uploader only takes small files) and joined here.
+    // hero video: a silent loop that can't be paused or clicked. The Sound button plays the lounge
+    // music, which is its own file so it isn't cut off every time the short clip loops.
     (() => {
       const hero = document.getElementById('hero');
       const host = hero.querySelector('.frame-bg[data-video]');
@@ -546,54 +547,52 @@
       const v = document.createElement('video');
       v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
       v.disablePictureInPicture = true;
+      v.setAttribute('muted', '');
       v.setAttribute('disableremoteplayback', '');
       v.setAttribute('aria-hidden', 'true');
       v.tabIndex = -1;
       v.style.cssText = 'opacity:0;transition:opacity 1.2s ease;pointer-events:none';
       host.appendChild(v);
-
-      let userMuted = false;
-      const render = () => {
-        btn.classList.toggle('on', !v.muted);
-        btn.setAttribute('aria-pressed', String(!v.muted));
-        btn.querySelector('span').textContent = v.muted ? 'Sound off' : 'Sound on';
-      };
       const keepPlaying = () => { if (!document.hidden && v.paused) v.play().catch(() => {}); };
-      const unmute = () => {
-        v.muted = false; v.volume = 0.7;
-        v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }).finally(render);
-        render();
-      };
-
       // undo anything that pauses it (media keys, OS controls)
       v.addEventListener('pause', keepPlaying);
-      document.addEventListener('visibilitychange', keepPlaying);
-      v.addEventListener('playing', () => { v.style.opacity = '1'; btn.hidden = false; render(); }, { once: true });
+      v.addEventListener('playing', () => { v.style.opacity = '1'; }, { once: true });
+      v.addEventListener('error', () => { v.remove(); }, { once: true });
+      v.src = host.dataset.video;
+      v.play().catch(() => {});
 
+      const music = new Audio('assets/hero-music.m4a');
+      music.loop = true; music.preload = 'none'; music.volume = 0.7;
+      let wanted = true;
+      const render = () => {
+        const on = !music.paused;
+        btn.classList.toggle('on', on);
+        btn.setAttribute('aria-pressed', String(on));
+        btn.querySelector('span').textContent = on ? 'Sound on' : 'Sound off';
+      };
+      const playMusic = () => music.play().catch(() => {});
+      music.addEventListener('play', render);
+      music.addEventListener('pause', render);
+      btn.hidden = false; render();
       btn.addEventListener('click', e => {
         e.stopPropagation();
-        if (v.muted) { userMuted = false; unmute(); } else { userMuted = true; v.muted = true; render(); }
+        wanted = music.paused;
+        if (wanted) playMusic(); else music.pause();
+      });
+      // quiet while the tab is in the background
+      document.addEventListener('visibilitychange', () => {
+        keepPlaying();
+        if (document.hidden) music.pause(); else if (wanted && started) playMusic();
       });
       // browsers only allow sound after the visitor's first click or key press, so turn it on then
-      const firstTouch = () => {
+      let started = false;
+      const firstTouch = e => {
         ['pointerdown', 'keydown', 'touchstart'].forEach(t => removeEventListener(t, firstTouch, true));
-        if (!userMuted && v.muted) unmute();
+        started = true;
+        if (btn.contains(e.target)) return;   // the button's own click decides
+        playMusic();
       };
       ['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, firstTouch, { capture: true, passive: true }));
-
-      const start = src => {
-        v.src = src;
-        // try with sound first; most browsers refuse until the visitor interacts, so fall back to muted
-        v.muted = false;
-        v.play().then(render).catch(() => { v.muted = true; v.play().catch(() => {}); render(); });
-      };
-      const parts = [0, 1, 2, 3].map(i => `assets/hero.mp4.part${i}`);
-      Promise.all(parts.map(u => fetch(u).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })))
-        .then(bufs => start(URL.createObjectURL(new Blob(bufs, { type: 'video/mp4' }))))
-        .catch(() => {
-          v.addEventListener('error', () => { v.remove(); }, { once: true });
-          start(host.dataset.video);     // a single assets/hero.mp4 also works
-        });
     })();
 
     // lightbox
